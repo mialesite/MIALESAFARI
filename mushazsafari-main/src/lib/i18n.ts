@@ -65,6 +65,12 @@ const EN = {
   "ft.syncError": "Sync Error",
   "ft.authRequired": "Authorization required.",
 
+  "lens.eyebrow": "From the Miale archive",
+  "lens.title": "Frames",
+  "lens.titleAccent": "from the field",
+  "lens.side": "These photographs come from the Miale archive, supplied by the team rather than licensed from a picture library.",
+  "lens.cta": "Read the photo credits",
+
   "tr.eyebrow": "The Great Migration",
   "tr.title": "Where the herds are,",
   "tr.titleAccent": "month by month.",
@@ -211,7 +217,7 @@ const EN = {
   "it.adminTitle": "Admin Access Required",
   "it.adminDesc": "Please log in to the Admin Console to restore signatures.",
   "it.syncToast": "Collection Synchronized",
-  "it.syncToastDesc": "Imported {count} signature expeditions.",
+  "it.restoredDesc": "Imported {added} expeditions, refreshed {refreshed} card images.",
   "it.upToDate": "Registry Up to Date",
   "it.upToDateDesc": "All signature experiences are already in your registry.",
   "it.syncError": "Sync Error",
@@ -321,6 +327,12 @@ const SW: Record<keyof typeof EN, string> = {
   "ft.adminDesc": "Ingia kama admin ili kurejesha safari za kipekee.",
   "ft.syncError": "Hitilafu ya Usawazishaji",
   "ft.authRequired": "Unahitaji uidhinishaji.",
+
+  "lens.eyebrow": "Kutoka hifadhi ya picha ya Miale",
+  "lens.title": "Picha",
+  "lens.titleAccent": "za porini",
+  "lens.side": "Picha hizi zinatoka kwenye hifadhi ya picha ya Miale, zilizotolewa na timu yetu badala ya kupakuliwa kutoka maktaba ya picha.",
+  "lens.cta": "Soma mikopo ya picha",
 
   "tr.eyebrow": "Uhamiaji Mkubwa",
   "tr.title": "Makundi yako wapi,",
@@ -468,7 +480,7 @@ const SW: Record<keyof typeof EN, string> = {
   "it.adminTitle": "Unahitaji Kuingia kama Admin",
   "it.adminDesc": "Tafadhali ingia kwenye Admin Console ili kurejesha safari za kipekee.",
   "it.syncToast": "Mkusanyiko Umekamilika",
-  "it.syncToastDesc": "Safari {count} za kipekee zimeingizwa.",
+  "it.restoredDesc": "Safari {added} zimeingizwa, picha {refreshed} za kadi zimeboreshwa.",
   "it.upToDate": "Orodha Iko Tayari",
   "it.upToDateDesc": "Safari zote za kipekee ziko kwenye orodha yako.",
   "it.syncError": "Hitilafu ya Usawazishaji",

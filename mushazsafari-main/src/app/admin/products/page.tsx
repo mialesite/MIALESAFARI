@@ -3,7 +3,7 @@
 import { useCollection, useFirestore, useMemoFirebase, useUser } from "@/firebase";
 import { 
   collection, query, orderBy, deleteDoc, doc, 
-  updateDoc, serverTimestamp, setDoc, writeBatch, getDocs, where 
+  updateDoc, serverTimestamp, setDoc 
 } from "firebase/firestore";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -28,7 +28,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { MediaLibraryDialog } from "@/components/admin/MediaLibraryDialog";
-import { TOURS } from "@/lib/tours";
+import { restoreSignatures } from "@/lib/restore-signatures";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -96,28 +96,12 @@ export default function ItineraryCMS() {
 
   // Sync Logic
   const handleRestoreSignatures = async () => {
-    if (!confirm("Restore the complete Miale signature collection? Existing slugs will be skipped.")) return;
+    if (!confirm("Restore the complete Miale signature collection? Existing rows keep their copy; only the card image is refreshed from the registry.")) return;
     setSeeding(true);
-    const batch = writeBatch(db);
-    let count = 0;
     try {
-      for (const master of TOURS) {
-        const existingQuery = query(collection(db, "itineraries"), where("slug", "==", master.slug));
-        const existingSnap = await getDocs(existingQuery);
-        if (existingSnap.empty) {
-          const docRef = doc(collection(db, "itineraries"));
-          batch.set(docRef, {
-            ...master,
-            status: "active",
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp()
-          });
-          count++;
-        }
-      }
-      if (count > 0) {
-        await batch.commit();
-        toast({ title: "Signatures Restored", description: `Imported ${count} expeditions.` });
+      const { added, refreshed } = await restoreSignatures(db);
+      if (added + refreshed > 0) {
+        toast({ title: "Signatures Restored", description: `Imported ${added} expeditions, refreshed ${refreshed} card images.` });
       } else {
         toast({ title: "Catalog Current" });
       }

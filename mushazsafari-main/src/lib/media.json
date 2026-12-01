@@ -80,6 +80,16 @@
       "kind": "operator-photography"
     },
     {
+      "id": "black-rhino-resting-with-zebra",
+      "src": "/images/black-rhino-resting-with-zebra.webp",
+      "alt": "A black rhino resting on red soil with its horn forward and a zebra standing behind it",
+      "width": 1276,
+      "height": 1600,
+      "bytes": 319446,
+      "kind": "miale-original",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-01"
+    },
+    {
       "id": "buffalo-and-lioness-standoff",
       "src": "/images/buffalo-and-lioness-standoff.webp",
       "alt": "A Cape buffalo facing the camera with a lioness lying low nearby",
@@ -116,6 +126,36 @@
       "kind": "operator-photography"
     },
     {
+      "id": "cheetah-cub-face-portrait",
+      "src": "/images/cheetah-cub-face-portrait.webp",
+      "alt": "A cheetah cub photographed from the chest up, facing the camera, rounded ears and faint black tear lines starting under the eyes",
+      "width": 1252,
+      "height": 1600,
+      "bytes": 274592,
+      "kind": "miale-original",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-02"
+    },
+    {
+      "id": "cheetah-grooming-her-cub",
+      "src": "/images/cheetah-grooming-her-cub.webp",
+      "alt": "A cheetah bending to lick her cub, both standing in dry golden grass",
+      "width": 1600,
+      "height": 1068,
+      "bytes": 236902,
+      "kind": "miale-original",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-01"
+    },
+    {
+      "id": "cheetah-head-in-profile",
+      "src": "/images/cheetah-head-in-profile.webp",
+      "alt": "A cheetah's head in profile against a soft green background, black tear marks on its muzzle",
+      "width": 1181,
+      "height": 1600,
+      "bytes": 179882,
+      "kind": "miale-original",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-01"
+    },
+    {
       "id": "cheetah-in-tall-grass",
       "src": "/images/cheetah-in-tall-grass.webp",
       "alt": "A cheetah standing half-hidden in tall dry grass, facing right",
@@ -141,6 +181,26 @@
       "height": 1433,
       "bytes": 87622,
       "kind": "operator-photography"
+    },
+    {
+      "id": "chimpanzee-eye-through-leaves",
+      "src": "/images/chimpanzee-eye-through-leaves.webp",
+      "alt": "A chimpanzee lying down and looking out from behind out-of-focus leaves, amber eye in the light",
+      "width": 1600,
+      "height": 1067,
+      "bytes": 79842,
+      "kind": "miale-original",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-01"
+    },
+    {
+      "id": "chimpanzee-portrait-in-forest",
+      "src": "/images/chimpanzee-portrait-in-forest.webp",
+      "alt": "An adult chimpanzee resting in forest shade, looking up and to one side",
+      "width": 1600,
+      "height": 1068,
+      "bytes": 132126,
+      "kind": "miale-original",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-01"
     },
     {
       "id": "elephant-calf-between-adults",
@@ -188,6 +248,16 @@
       "kind": "operator-photography"
     },
     {
+      "id": "elephant-tusk-and-ear-profile",
+      "src": "/images/elephant-tusk-and-ear-profile.webp",
+      "alt": "An elephant seen from the side, one long tusk curving down, dry grass and soft hills behind",
+      "width": 1600,
+      "height": 1068,
+      "bytes": 139894,
+      "kind": "miale-original",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-01"
+    },
+    {
       "id": "elephants-head-on-bush",
       "src": "/images/elephants-head-on-bush.webp",
       "alt": "Two elephants facing the camera through scrub, one with visible tusks",
@@ -231,6 +301,16 @@
       "height": 1434,
       "bytes": 103652,
       "kind": "operator-photography"
+    },
+    {
+      "id": "flower-mantis-on-a-bloom",
+      "src": "/images/flower-mantis-on-a-bloom.webp",
+      "alt": "A pink and green flower mantis perched on a lilac flower head with its antennae raised",
+      "width": 1064,
+      "height": 1600,
+      "bytes": 64634,
+      "kind": "miale-original",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-01"
     },
     {
       "id": "giraffe-above-shrubs",
@@ -299,6 +379,16 @@
       "wikimediaFile": "File:Chimpanzee_Gombe_Tanzania.jpg"
     },
     {
+      "id": "green-chameleon-on-a-branch",
+      "src": "/images/green-chameleon-on-a-branch.webp",
+      "alt": "A green chameleon with pale flank markings and yellow speckles gripping a branch",
+      "width": 1301,
+      "height": 1600,
+      "bytes": 97642,
+      "kind": "miale-original",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-01"
+    },
+    {
       "id": "hippo-open-mouth",
       "src": "/images/hippo-open-mouth.webp",
       "alt": "A hippopotamus with mouth wide open, head and teeth filling the frame in muddy water",
@@ -315,6 +405,16 @@
       "height": 683,
       "bytes": 84436,
       "kind": "operator-photography"
+    },
+    {
+      "id": "hornbill-red-faced-portrait",
+      "src": "/images/hornbill-red-faced-portrait.webp",
+      "alt": "A hornbill's head in profile, bare red skin around the eye and throat, dark bill and black plumage",
+      "width": 1600,
+      "height": 1067,
+      "bytes": 56496,
+      "kind": "miale-original",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-01"
     },
     {
       "id": "impala-on-track-edge",
@@ -401,6 +501,16 @@
       "kind": "operator-photography"
     },
     {
+      "id": "leopard-turning-in-golden-grass",
+      "src": "/images/leopard-turning-in-golden-grass.webp",
+      "alt": "A leopard standing in dry golden grass, body angled away and head turned back over its shoulder, tail raised behind it",
+      "width": 1600,
+      "height": 1068,
+      "bytes": 101690,
+      "kind": "miale-original",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-02"
+    },
+    {
       "id": "lilac-breasted-roller-branch",
       "src": "/images/lilac-breasted-roller-branch.webp",
       "alt": "A lilac-breasted roller perched on a bare branch against clear blue sky",
@@ -482,6 +592,16 @@
       "kind": "operator-photography"
     },
     {
+      "id": "lioness-face-in-half-light",
+      "src": "/images/lioness-face-in-half-light.webp",
+      "alt": "A lioness's face filling the frame, half of it in shadow, one amber eye catching the light",
+      "width": 1213,
+      "height": 1600,
+      "bytes": 176884,
+      "kind": "miale-original",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-01"
+    },
+    {
       "id": "lioness-nursing-cubs",
       "src": "/images/lioness-nursing-cubs.webp",
       "alt": "A lioness standing in dry grass while a cub nurses at her flank",
@@ -507,6 +627,16 @@
       "height": 683,
       "bytes": 176336,
       "kind": "operator-photography"
+    },
+    {
+      "id": "lioness-stretching-on-open-sand",
+      "src": "/images/lioness-stretching-on-open-sand.webp",
+      "alt": "A lioness stretched out on pale sand, head down and one foreleg extended ahead of her",
+      "width": 1600,
+      "height": 1067,
+      "bytes": 121966,
+      "kind": "miale-original",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-01"
     },
     {
       "id": "lionesses-golden-grass",
@@ -591,6 +721,16 @@
       "height": 683,
       "bytes": 147670,
       "kind": "operator-photography"
+    },
+    {
+      "id": "male-lion-on-burned-ground",
+      "src": "/images/male-lion-on-burned-ground.webp",
+      "alt": "A male lion with a heavy tawny mane lying on blackened, burned ground and looking past the camera",
+      "width": 1600,
+      "height": 1068,
+      "bytes": 201728,
+      "kind": "miale-original",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-01"
     },
     {
       "id": "male-lion-through-foliage",
@@ -719,6 +859,96 @@
       "kind": "operator-photography"
     },
     {
+      "id": "photographer-against-a-hedge",
+      "src": "/images/photographer-against-a-hedge.webp",
+      "alt": "A photographer holding a camera with a zoom lens, framed against a leafy green hedge",
+      "width": 960,
+      "height": 1280,
+      "bytes": 120098,
+      "kind": "miale-team",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-02"
+    },
+    {
+      "id": "photographer-aiming-at-sunset",
+      "src": "/images/photographer-aiming-at-sunset.webp",
+      "alt": "A photographer sighting through a camouflage-wrapped telephoto lens, sunlit hills and open savanna behind him",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 149078,
+      "kind": "miale-team",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-02"
+    },
+    {
+      "id": "photographer-aiming-his-lens",
+      "src": "/images/photographer-aiming-his-lens.webp",
+      "alt": "A photographer sighting through a viewfinder, a camouflage-wrapped telephoto lens extended in front of him",
+      "width": 960,
+      "height": 1280,
+      "bytes": 161536,
+      "kind": "miale-team",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-01"
+    },
+    {
+      "id": "photographer-at-the-miale-vehicle",
+      "src": "/images/photographer-at-the-miale-vehicle.webp",
+      "alt": "A photographer leaning against a beige safari Land Cruiser with MIALE on the door, holding a camouflage-covered telephoto lens",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 119324,
+      "kind": "miale-team",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-01"
+    },
+    {
+      "id": "photographer-behind-the-miale-landcruiser",
+      "src": "/images/photographer-behind-the-miale-landcruiser.webp",
+      "alt": "A photographer standing at the rear of a safari vehicle whose spare-wheel cover reads MIALE, holding a camouflaged lens",
+      "width": 720,
+      "height": 1600,
+      "bytes": 92434,
+      "kind": "miale-team",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-01"
+    },
+    {
+      "id": "photographer-between-two-miale-vehicles",
+      "src": "/images/photographer-between-two-miale-vehicles.webp",
+      "alt": "A photographer smiling in front of two spare-wheel covers marked MIALE, holding a camouflaged lens",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 112694,
+      "kind": "miale-team",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-01"
+    },
+    {
+      "id": "photographer-checking-his-lens",
+      "src": "/images/photographer-checking-his-lens.webp",
+      "alt": "A photographer in a black cap examining a long telephoto lens wrapped in camouflage",
+      "width": 960,
+      "height": 1280,
+      "bytes": 150524,
+      "kind": "miale-team",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-01"
+    },
+    {
+      "id": "photographer-with-mountains-behind",
+      "src": "/images/photographer-with-mountains-behind.webp",
+      "alt": "A photographer looking down at a camera in his hands, a lake and a mountain range behind him",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 161452,
+      "kind": "miale-team",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-02"
+    },
+    {
+      "id": "rhino-head-and-horns-portrait",
+      "src": "/images/rhino-head-and-horns-portrait.webp",
+      "alt": "A rhino's head close up in warm side light, both horns and one eye in frame, the left of the picture falling into black shadow",
+      "width": 1173,
+      "height": 1600,
+      "bytes": 121240,
+      "kind": "miale-original",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-02"
+    },
+    {
       "id": "rift-valley-escarpment",
       "src": "/images/rift-valley-escarpment.webp",
       "alt": "The Rift Valley floor, Lake Manyara and the far escarpment wall seen down from the highland rim",
@@ -771,6 +1001,16 @@
       "height": 1534,
       "bytes": 313914,
       "kind": "operator-photography"
+    },
+    {
+      "id": "selfie-in-the-safari-vehicle",
+      "src": "/images/selfie-in-the-safari-vehicle.webp",
+      "alt": "A selfie taken inside a safari vehicle, sunglasses pushed up on the shooter's head, a second passenger standing in the doorway behind",
+      "width": 808,
+      "height": 1080,
+      "bytes": 99650,
+      "kind": "miale-team",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-02"
     },
     {
       "id": "serengeti-balloons-sunrise",
@@ -857,6 +1097,16 @@
       "kind": "operator-photography"
     },
     {
+      "id": "tree-frog-on-a-branch-at-night",
+      "src": "/images/tree-frog-on-a-branch-at-night.webp",
+      "alt": "A speckled green tree frog gripping a branch, lit against a black night background",
+      "width": 1600,
+      "height": 1068,
+      "bytes": 49158,
+      "kind": "miale-original",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-01"
+    },
+    {
       "id": "two-giraffes-blue-sky",
       "src": "/images/two-giraffes-blue-sky.webp",
       "alt": "Two giraffes standing close together against a pale blue sky",
@@ -906,6 +1156,16 @@
       "height": 683,
       "bytes": 27380,
       "kind": "operator-photography"
+    },
+    {
+      "id": "wild-dog-stepping-forward",
+      "src": "/images/wild-dog-stepping-forward.webp",
+      "alt": "A painted wild dog lowering its head as it steps toward the camera across short grass",
+      "width": 1600,
+      "height": 1068,
+      "bytes": 103472,
+      "kind": "miale-original",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-01"
     },
     {
       "id": "wildebeest-facing-camera",

@@ -11,10 +11,11 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Search, Compass, Clock, MapPin, Loader2, ArrowRight } from "lucide-react";
 import { useCollection, useFirestore, useMemoFirebase, useUser } from "@/firebase";
-import { collection, query, where, writeBatch, doc, serverTimestamp, getDocs } from "firebase/firestore";
+import { collection, query, where } from "firebase/firestore";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import { TOURS, priceLabel } from "@/lib/tours";
+import { restoreSignatures } from "@/lib/restore-signatures";
 import { useLanguage } from "@/context/LanguageContext";
 import { CATEGORY_LABEL, labelFor } from "@/lib/i18n";
 
@@ -98,29 +99,12 @@ function SafariCollection() {
     }
 
     setSyncing(true);
-    const batch = writeBatch(db);
-    let count = 0;
 
     try {
-      for (const master of TOURS) {
-        const existingQuery = query(collection(db, "itineraries"), where("slug", "==", master.slug));
-        const existingSnap = await getDocs(existingQuery);
+      const { added, refreshed } = await restoreSignatures(db);
 
-        if (existingSnap.empty) {
-          const docRef = doc(collection(db, "itineraries"));
-          batch.set(docRef, {
-            ...master,
-            status: "active",
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp()
-          });
-          count++;
-        }
-      }
-
-      if (count > 0) {
-        await batch.commit();
-        toast({ title: t("it.syncToast"), description: t("it.syncToastDesc", { count }) });
+      if (added + refreshed > 0) {
+        toast({ title: t("it.syncToast"), description: t("it.restoredDesc", { added, refreshed }) });
       } else {
         toast({ title: t("it.upToDate"), description: t("it.upToDateDesc") });
       }

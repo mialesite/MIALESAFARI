@@ -31,7 +31,7 @@ export const TOUR_DATA: Record<string, any> = {
     duration: "6 Days",
     category: "Luxury",
     focus: "Big Cat Discovery",
-    featuredImage: mediaFor('ngorongoro-crater-rim').src,
+    featuredImage: mediaFor('cheetah-grooming-her-cub').src,
     overview: "Explore the heart of the Serengeti, world-renowned for its high density of predators and iconic kopjes. This expedition focuses on the Seronera Valley and its rich biodiversity.",
     highlights: ["Daily big cat tracking", "Luxury tented camp experience", "Seronera valley exploration"],
     plan: [
@@ -129,7 +129,7 @@ export const TOUR_DATA: Record<string, any> = {
     duration: "6 Days",
     category: "Luxury",
     focus: "Remote Safari",
-    featuredImage: mediaFor('ruaha-open-savanna').src,
+    featuredImage: mediaFor('wild-dog-stepping-forward').src,
     overview: "Venture into the rugged, baobab-studded landscapes of Ruaha for a truly wild experience far from the crowds.",
     highlights: ["High predator density", "Exclusive lodge experience", "Ancient baobab landscapes"],
     plan: [
@@ -177,7 +177,7 @@ export const TOUR_DATA: Record<string, any> = {
     duration: "6 Days",
     category: "Bespoke",
     focus: "Primate & Lake",
-    featuredImage: mediaFor('mahale-chimpanzee').src,
+    featuredImage: mediaFor('chimpanzee-eye-through-leaves').src,
     overview: "One of the most remote and exclusive destinations in Africa, where the forest meets the crystal waters of Lake Tanganyika.",
     highlights: ["Chimpanzee trekking", "Lake Tanganyika sunset cruises", "Bespoke beach dining"],
     plan: [

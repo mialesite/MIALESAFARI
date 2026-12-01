@@ -3,6 +3,7 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { FeaturedTours } from "@/components/FeaturedTours";
+import { MialeFrames } from "@/components/MialeFrames";
 import { MigrationTracker } from "@/components/MigrationTracker";
 import { TrustBadges } from "@/components/TrustBadges";
 import { ContactSection } from "@/components/ContactSection";
@@ -97,6 +98,7 @@ export default function Home() {
 
       <MigrationTracker />
       <FeaturedTours />
+      <MialeFrames />
       <ContactSection />
 
     </main>

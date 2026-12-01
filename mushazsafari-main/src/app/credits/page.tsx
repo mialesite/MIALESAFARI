@@ -7,11 +7,13 @@ import { MEDIA } from "@/lib/media";
 export const metadata: Metadata = {
   title: "Photo credits",
   description:
-    "Every photograph on this site, with its licence and the person who made it. Wikimedia Commons images are credited to their authors under the terms each licence requires.",
+    "Every photograph on this site and where it came from. Frames supplied by Miale are recorded as the company's own; Wikimedia Commons images are credited to their authors under the terms each licence requires.",
 };
 
 const commons = MEDIA.filter((a) => a.kind === "wikimedia-commons");
 const operator = MEDIA.filter((a) => a.kind === "operator-photography");
+const published = MEDIA.filter((a) => a.kind === "miale-original");
+const heldBack = MEDIA.filter((a) => a.kind === "miale-team");
 
 function commonsUrl(file: string) {
   return `https://commons.wikimedia.org/wiki/${encodeURIComponent(file)}`;
@@ -31,12 +33,61 @@ export default function PhotoCreditsPage() {
             Photo <span className="italic font-light">Credits</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground font-light leading-relaxed max-w-3xl">
-            Wildlife and landscape photography carries the name of the person who waited for it. Where this
-            site borrows an image made by someone else, that photographer is credited below with the licence
-            the file carries, and linked back to the original page so anyone can verify it.
+            Wildlife and landscape photography carries the name of the person who waited for it. Most frames on this
+            site were supplied by Miale itself. Where an image is borrowed from somewhere else, that photographer is
+            credited below with the licence the file carries, and linked back to the original page so anyone can
+            verify it.
           </p>
         </div>
       </header>
+
+      <section className="py-16 md:py-20 px-6 md:px-12 lg:px-24 bg-safari-charcoal text-white">
+        <div className="max-w-[1400px] mx-auto">
+          <div className="mb-12">
+            <span className="text-[10px] font-space font-bold uppercase tracking-[0.4em] text-secondary mb-4 block">
+              The company&rsquo;s own
+            </span>
+            <h2 className="text-3xl md:text-4xl font-serif text-white">
+              Miale originals <span className="italic font-light text-white/55">({published.length})</span>
+            </h2>
+            <p className="text-sm text-white/60 font-light leading-relaxed mt-3 max-w-3xl">
+              These frames were handed over by Miale on 1 and 2 December 2026 and are used on the opening screen, on
+              the expedition cards and in the archive band above the enquiry form. There is no licence between the
+              company and this site for them, and no third party needs to be credited. A byline for whoever shot them
+              can be added as soon as the desk confirms it.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+            {published.map((asset) => (
+              <figure
+                key={asset.id}
+                className="group rounded-[1.25rem] md:rounded-[1.5rem] overflow-hidden bg-white/[0.04] ring-1 ring-white/10"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Image
+                    src={asset.src}
+                    alt={asset.alt}
+                    fill
+                    loading="lazy"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                  />
+                </div>
+                <figcaption className="p-4 text-[11px] md:text-xs text-white/55 font-light leading-snug">
+                  {asset.alt}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <p className="text-sm text-white/50 font-light leading-relaxed mt-10 max-w-3xl border-t border-white/10 pt-6">
+            A further {heldBack.length} frames from the same two batches show the people behind the camera. They are
+            registered in the library so the archive stays whole, and are deliberately not published anywhere on this
+            site.
+          </p>
+        </div>
+      </section>
 
       <section className="py-16 md:py-20 px-6 md:px-12 lg:px-24">
         <div className="max-w-[1400px] mx-auto">
@@ -96,12 +147,12 @@ export default function PhotoCreditsPage() {
       <section className="py-16 md:py-20 px-6 md:px-12 lg:px-24 bg-white border-y border-safari-sand/30">
         <div className="max-w-[1400px] mx-auto">
           <h2 className="text-3xl md:text-4xl font-serif text-primary mb-4">
-            Field photography <span className="italic font-light">({operator.length})</span>
+            The earlier archive <span className="italic font-light">({operator.length})</span>
           </h2>
           <p className="text-sm text-muted-foreground font-light leading-relaxed max-w-3xl mb-10">
-            The remaining images on this site are landscape and wildlife frames held in the Miale library and
-            served from our own storage. They are not separately licensed and are used here to describe the
-            places and animals Miale itineraries visit.
+            The earlier frames in the archive reached us without a record of who shot them or where. They are served
+            from our own storage, are not separately licensed, and are used here to describe the places and animals
+            Miale itineraries visit. Names will be added to this list as the desk confirms them.
           </p>
           <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-9 gap-2">
             {operator.map((asset) => (

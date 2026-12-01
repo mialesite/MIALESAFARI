@@ -1,7 +1,7 @@
 "use client";
 
 import { useCollection, useFirestore, useMemoFirebase, useUser } from "@/firebase";
-import { collection, query, orderBy, deleteDoc, doc, serverTimestamp, setDoc, writeBatch, getDocs, where, updateDoc, deleteField } from "firebase/firestore";
+import { collection, query, orderBy, deleteDoc, doc, serverTimestamp, setDoc, updateDoc, deleteField } from "firebase/firestore";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,7 @@ import { MediaLibraryDialog } from "@/components/admin/MediaLibraryDialog";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { TOURS } from "@/lib/tours";
+import { restoreSignatures } from "@/lib/restore-signatures";
 
 // The figures the old static list invented for these slugs. A row is only
 // touched when its priceFrom still equals the placeholder for its own slug,
@@ -59,32 +59,15 @@ export default function ItineraryManager() {
   );
 
   const handleSync = async () => {
-    if (!window.confirm("Restore the complete Miale signature collection? This will not duplicate existing slugs.")) return;
-    
+    if (!window.confirm("Restore the complete Miale signature collection? Existing rows keep their copy; only the card image is refreshed from the registry.")) return;
+
     setSeeding(true);
-    const batch = writeBatch(db);
-    let count = 0;
 
     try {
-      for (const master of TOURS) {
-        const existingQuery = query(collection(db, "itineraries"), where("slug", "==", master.slug));
-        const existingSnap = await getDocs(existingQuery);
-        
-        if (existingSnap.empty) {
-          const docRef = doc(collection(db, "itineraries"));
-          batch.set(docRef, {
-            ...master,
-            status: "active",
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp()
-          });
-          count++;
-        }
-      }
+      const { added, refreshed } = await restoreSignatures(db);
 
-      if (count > 0) {
-        await batch.commit();
-        toast({ title: "Collection Synchronized", description: `Imported ${count} signature expeditions.` });
+      if (added + refreshed > 0) {
+        toast({ title: "Collection Synchronized", description: `Imported ${added} signature expeditions, refreshed ${refreshed} card images.` });
       } else {
         toast({ title: "Registry Up to Date", description: "All signature experiences are already in the registry." });
       }

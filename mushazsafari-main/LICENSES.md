@@ -1,11 +1,12 @@
 # Image licences
 
-Every photograph served by this site ships from `public/images`. 109 files, 16.8 MB total. `src/lib/media.json` is the machine-readable registry the site renders from, and `/credits` shows the same record.
+Every photograph served by this site ships from `public/images`. 120 files, 17.4 MB total. `src/lib/media.json` is the machine-readable registry the site renders from, and `/credits` shows the same record.
 
 Regenerate this file with `node tools/build-licenses.cjs`.
 
-The encoder that produced the current files is not in the repository, so re-encoding the operator archive means
-re-adding the originals. See the missing-provenance note at the end.
+The encoder that produced the operator archive is not in the repository, so re-encoding those files means
+re-adding the originals. The December 2026 batch is reproducible: `node tools/ingest-supplied-2026-12.mjs` reads the
+gitignored `client-originals/2026-12-01/` folder and rewrites those 19 WebP files plus their registry entries.
 
 ## Wikimedia Commons
 
@@ -17,20 +18,14 @@ Used as filler where the operator archive has no coverage. Each row is the Commo
 | `/images/afcon-arusha-stadium.webp` | [File:Samia_Suluhu_Hassan_Stadium.jpg](https://commons.wikimedia.org/wiki/Samia_Suluhu_Hassan_Stadium.jpg) | Ymax2016 | CC0 |
 | `/images/afcon-dar-city.webp` | [File:Dar_es_Salaam_before_dusk.jpg](https://commons.wikimedia.org/wiki/Dar_es_Salaam_before_dusk.jpg) | Muhammad Mahdi Karim | GFDL 1.2 |
 | `/images/afcon-mkapa-stadium.webp` | [File:UwanjaWaTaifaTanzania.jpg](https://commons.wikimedia.org/wiki/UwanjaWaTaifaTanzania.jpg) | Mxcarter | CC BY-SA 4.0 |
-| `/images/afcon-zanzibar-city.webp` | [File:Beach_Stone_Town_Zanzibar_Oct26_A7CR_14408.jpg](https://commons.wikimedia.org/wiki/Beach_Stone_Town_Zanzibar_Oct26_A7CR_14408.jpg) | Timothy A. Gonsalves | CC BY-SA 4.0 |
-| `/images/afcon-zanzibar-stadium.webp` | [File:Amaan_Stadium_Zanzibar_3.jpg](https://commons.wikimedia.org/wiki/Amaan_Stadium_Zanzibar_3.jpg) | Arne Müseler | CC BY-SA 3.0 de |
 | `/images/amboni-caves-chamber.webp` | [File:Amboni_Caves,_Tanga_3.jpg](https://commons.wikimedia.org/wiki/Amboni_Caves%2C_Tanga_3.jpg) | Veronika Berdnikova | CC BY-SA 4.0 |
-| `/images/birding-guide-fieldwork.webp` | [File:Insect_explanation_on_walking_safari.jpg](https://commons.wikimedia.org/wiki/Insect_explanation_on_walking_safari.jpg) | DDUGGAN12 | CC BY-SA 4.0 |
 | `/images/gombe-chimpanzee.webp` | [File:Chimpanzee_Gombe_Tanzania.jpg](https://commons.wikimedia.org/wiki/Chimpanzee_Gombe_Tanzania.jpg) | AmyAbroad | CC BY-SA 4.0 |
 | `/images/kilimanjaro-summit-clear.webp` | [File:Mountain_at_the_border_of_Kenya_and_Tanzania-_Mount_Kilimanjaro_08.jpg](https://commons.wikimedia.org/wiki/Mountain_at_the_border_of_Kenya_and_Tanzania-_Mount_Kilimanjaro_08.jpg) | RVBS | CC BY-SA 4.0 |
 | `/images/kitulo-plateau-flowers.webp` | [File:Kitulo_National_Park.jpg](https://commons.wikimedia.org/wiki/Kitulo_National_Park.jpg) | Daniel Msirikale | CC BY-SA 4.0 |
 | `/images/lake-natron-flamingos.webp` | [File:Flamingos_at_Lake_Natron,_Tanzania.jpg](https://commons.wikimedia.org/wiki/Flamingos_at_Lake_Natron%2C_Tanzania.jpg) | Christoph Strässler | CC BY-SA 2.0 |
 | `/images/lake-victoria-sunset.webp` | [File:Lake_Victoria_2005_Sunset2.jpg](https://commons.wikimedia.org/wiki/Lake_Victoria_2005_Sunset2.jpg) | Robin Hutton | CC BY 2.0 |
-| `/images/maasai-adumu-dance.webp` | [File:Maasai_Dance.jpg](https://commons.wikimedia.org/wiki/Maasai_Dance.jpg) | Erasmus Kamugisha | CC BY-SA 4.0 |
 | `/images/maasai-enkaji-house.webp` | [File:Maasai_People_Hut_(_Enkaji_).jpg](https://commons.wikimedia.org/wiki/Maasai_People_Hut_(_Enkaji_).jpg) | Samuel Kiongo | CC BY-SA 3.0 |
-| `/images/maasai-firecraft.webp` | [File:2024-06-07_Maasai_Laizer_Emanyata_village_0925.jpg](https://commons.wikimedia.org/wiki/2024-06-07_Maasai_Laizer_Emanyata_village_0925.jpg) | Bärbel Miemietz | CC BY-SA 4.0 |
 | `/images/maasai-manyatta-aerial.webp` | [File:Traditional_Maasai_village_in_the_Ngorongoro_Conservation_Area.jpg](https://commons.wikimedia.org/wiki/Traditional_Maasai_village_in_the_Ngorongoro_Conservation_Area.jpg) | Arnold Tibaijuka | CC BY-SA 4.0 |
-| `/images/maasai-warriors-highlands.webp` | [File:Maasai_People-3.jpg](https://commons.wikimedia.org/wiki/Maasai_People-3.jpg) | David Berkowitz | CC BY 2.0 |
 | `/images/mafia-island-lagoon.webp` | [File:Natural_Lagoon_on_Mafia_Island_-_Marine_Park.jpg](https://commons.wikimedia.org/wiki/Natural_Lagoon_on_Mafia_Island_-_Marine_Park.jpg) | KangaMafia | CC BY-SA 4.0 |
 | `/images/mahale-chimpanzee.webp` | [File:Eastern_chimpanzee.jpg](https://commons.wikimedia.org/wiki/Eastern_chimpanzee.jpg) | Roland | CC BY 2.0 |
 | `/images/manyara-lakeshore-wildlife.webp` | [File:Lakeshore_and_wildlife,_Lake_Manyara_National_Park_(2015).jpg](https://commons.wikimedia.org/wiki/Lakeshore_and_wildlife%2C_Lake_Manyara_National_Park_(2015).jpg) | John Mackenzie Burke | CC BY-SA 4.0 |
@@ -45,12 +40,36 @@ Used as filler where the operator archive has no coverage. Each row is the Commo
 | `/images/tarangire-serval.webp` | [File:Serval_(Leptailurus_serval),_parque_nacional_de_Tarangire,_Tanzania,_2024-05-25,_DD_54.jpg](https://commons.wikimedia.org/wiki/Serval_(Leptailurus_serval)%2C_parque_nacional_de_Tarangire%2C_Tanzania%2C_2024-05-25%2C_DD_54.jpg) | Diego Delso | CC BY-SA 4.0 |
 | `/images/udzungwa-montane-forest.webp` | [File:Udzungwa_Scarp_Forest_20251206_075944.jpg](https://commons.wikimedia.org/wiki/Udzungwa_Scarp_Forest_20251206_075944.jpg) | Josefito123 | CC BY 4.0 |
 | `/images/udzungwa-sanje-mangabey.webp` | [File:Tanzania_-Sanje_Mangabey.jpg](https://commons.wikimedia.org/wiki/Tanzania_-Sanje_Mangabey.jpg) | Marc Veraart | CC BY 2.0 |
-| `/images/walking-safari-briefing.webp` | [File:Walking_In_Moru.jpg](https://commons.wikimedia.org/wiki/Walking_In_Moru.jpg) | DDUGGAN12 | CC BY-SA 4.0 |
-| `/images/zanzibar-dhow-sail.webp` | [File:Zanzibar_2012_06_05_4244_(7592173822).jpg](https://commons.wikimedia.org/wiki/Zanzibar_2012_06_05_4244_(7592173822).jpg) | Harvey Barrison | CC BY-SA 2.0 |
+
+## Miale originals, supplied 1 December 2026
+
+Nineteen frames handed over directly by the company, with the supply date recorded per file in `src/lib/media.json` as `provenance`. The 14 wildlife frames are published. The 5 frames showing the photographer are registered so the archive stays complete but are not rendered anywhere: the site does not publish identifiable people. Their EXIF was stripped by the transfer channel, so no camera or author metadata survived.
+
+| Local file | Published | Dimensions | Weight |
+| --- | --- | --- | --- |
+| `/images/black-rhino-resting-with-zebra.webp` | yes | 1276x1600 | 312 KB |
+| `/images/cheetah-grooming-her-cub.webp` | yes | 1600x1068 | 231 KB |
+| `/images/cheetah-head-in-profile.webp` | yes | 1181x1600 | 176 KB |
+| `/images/chimpanzee-eye-through-leaves.webp` | yes | 1600x1067 | 78 KB |
+| `/images/chimpanzee-portrait-in-forest.webp` | yes | 1600x1068 | 129 KB |
+| `/images/elephant-tusk-and-ear-profile.webp` | yes | 1600x1068 | 137 KB |
+| `/images/flower-mantis-on-a-bloom.webp` | yes | 1064x1600 | 63 KB |
+| `/images/green-chameleon-on-a-branch.webp` | yes | 1301x1600 | 95 KB |
+| `/images/hornbill-red-faced-portrait.webp` | yes | 1600x1067 | 55 KB |
+| `/images/lioness-face-in-half-light.webp` | yes | 1213x1600 | 173 KB |
+| `/images/lioness-stretching-on-open-sand.webp` | yes | 1600x1067 | 119 KB |
+| `/images/male-lion-on-burned-ground.webp` | yes | 1600x1068 | 197 KB |
+| `/images/photographer-aiming-his-lens.webp` | no, shows a person | 960x1280 | 158 KB |
+| `/images/photographer-at-the-miale-vehicle.webp` | no, shows a person | 1600x1200 | 117 KB |
+| `/images/photographer-behind-the-miale-landcruiser.webp` | no, shows a person | 720x1600 | 90 KB |
+| `/images/photographer-between-two-miale-vehicles.webp` | no, shows a person | 1600x1200 | 110 KB |
+| `/images/photographer-checking-his-lens.webp` | no, shows a person | 960x1280 | 147 KB |
+| `/images/tree-frog-on-a-branch-at-night.webp` | yes | 1600x1068 | 48 KB |
+| `/images/wild-dog-stepping-forward.webp` | yes | 1600x1068 | 101 KB |
 
 ## Operator photography
 
-Supplied by the tour operator for use on this site. Provenance per file is recorded in the table below; the source agreement and any photographer credit still need confirming with the client before the page goes public.
+Supplied by the tour operator for use on this site, and served from `public/images`. No per-file author, location or source agreement was passed with them; the table records only what the registry can prove. Credits will be filled in as the client confirms them.
 
 | Local file | Dimensions | Weight |
 | --- | --- | --- |
@@ -129,9 +148,10 @@ Supplied by the tour operator for use on this site. Provenance per file is recor
 
 ## Brand mark
 
-- `/images/brand/miale-wordmark.webp` (577x96, 13 KB) — Miale wordmark, client supplied artwork cropped to the MIALE letters only.
-- `/images/brand/miale-wordmark-on-dark.webp` (577x96, 14 KB) — same crop, reversed for dark backgrounds.
+- `/images/brand/miale-wordmark.webp` (577x96, 13 KB) — Miale wordmark, client supplied.
+- `/images/brand/miale-wordmark-on-dark.webp` (577x96, 14 KB) — Miale wordmark, client supplied.
+- `/images/brand/miale-wordmark.webp` (577x96, 13 KB) — Miale wordmark, client supplied.
 
 ## Missing provenance
 
-75 files (the 72 `operator-photography` frames plus the 3 brand marks) carry no per-file licence record in `src/lib/media.json`. The public `/credits` page lists the 26 Commons files with author, licence and source link, and describes the remaining frames as held in the Miale library rather than licensing them. Before any of those 72 are reused off this site, confirm the operator's written permission covers that use, or replace them.
+75 files carry no per-file licence record in `src/lib/media.json`. The public `/credits` page lists the 26 Commons files properly and describes the rest as held in the Miale library rather than licensing them, which is accurate but thin. Before any of those frames are reused off this site, confirm the operator's written permission covers that use. The December 2026 batch above is the standard to hold them to: date, channel and a published or withheld decision per file.

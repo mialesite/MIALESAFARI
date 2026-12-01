@@ -22,10 +22,19 @@ const ALL_PARK_NAMES = MASTER_DESTINATIONS.map((d) => d.name);
 // `focus` is where object-cover should anchor each frame, because the wide
 // desktop viewport crops a portrait photograph hard and the interesting part
 // of the cheetah is its face, not its flank.
-const THEME_SLIDES: { tagKey: string; titleKey: string; accentKey: string; subKey: string; imageId: string; focus: string }[] = [
-  { tagKey: "hero.tag1", titleKey: "hero.title1", accentKey: "hero.accent1", subKey: "hero.sub1", imageId: "serengeti-balloons-sunrise", focus: "50% 50%" },
-  { tagKey: "hero.tag2", titleKey: "hero.title2", accentKey: "hero.accent2", subKey: "hero.sub2", imageId: "cheetah-close-encounter", focus: "56% 30%" },
-  { tagKey: "hero.tag3", titleKey: "hero.title3", accentKey: "hero.accent3", subKey: "hero.sub3", imageId: "wildebeest-herd-green-plain", focus: "50% 55%" },
+// All three frames are Miale's own, supplied December 2026, so the opening
+// screen is the company's photography rather than a library picture.
+// Each subject is anchored left of centre on purpose: the circuit map occupies
+// the right third of the viewport, so a frame with its face on the right puts
+// park labels across an animal's eyes. They also need dark pixels behind the
+// headline, because the title is white and it reaches across the left half.
+// `scrim` is for the one frame that fails that last test on its own merits: the
+// leopard is lit by low sun on open golden grass, so its left half is bright
+// and only the headline column is darkened, not the picture.
+const THEME_SLIDES: { tagKey: string; titleKey: string; accentKey: string; subKey: string; imageId: string; focus: string; scrim?: string }[] = [
+  { tagKey: "hero.tag1", titleKey: "hero.title1", accentKey: "hero.accent1", subKey: "hero.sub1", imageId: "leopard-turning-in-golden-grass", focus: "62% 40%", scrim: "bg-gradient-to-r from-black/55 via-black/20 to-transparent" },
+  { tagKey: "hero.tag2", titleKey: "hero.title2", accentKey: "hero.accent2", subKey: "hero.sub2", imageId: "hornbill-red-faced-portrait", focus: "50% 40%" },
+  { tagKey: "hero.tag3", titleKey: "hero.title3", accentKey: "hero.accent3", subKey: "hero.sub3", imageId: "chimpanzee-portrait-in-forest", focus: "50% 45%" },
 ];
 
 export const Hero = () => {
@@ -88,6 +97,7 @@ export const Hero = () => {
         </div>
         <div className="absolute inset-0 bg-black/25" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-safari-charcoal" />
+        {slide.scrim && <div className={cn("absolute inset-0", slide.scrim)} />}
       </motion.div>
 
       <div className={cn(

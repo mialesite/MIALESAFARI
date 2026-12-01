@@ -13,6 +13,8 @@ export type MediaAsset = {
   wikimediaFile?: string;
   credit?: string;
   sourceUrl?: string;
+  /** Where the file's right to be on this site came from, for supplied originals. */
+  provenance?: string;
 };
 
 export const MEDIA = registry.images as MediaAsset[];

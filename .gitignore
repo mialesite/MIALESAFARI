@@ -5,3 +5,6 @@ shots/
 
 # macOS
 .DS_Store
+
+# client-supplied original photographs, kept out of git on purpose
+/client-originals/
