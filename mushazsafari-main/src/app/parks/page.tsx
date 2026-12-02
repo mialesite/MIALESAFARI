@@ -2,7 +2,7 @@
 
 import { Navbar } from "@/components/Navbar";
 import { TanzaniaParksMap } from "@/components/TanzaniaParksMap";
-import { ParkCard } from "@/components/ParkCard";
+import { ParkCard, cardSizes } from "@/components/ParkCard";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -27,6 +27,10 @@ const CIRCUIT_ORDER = [
   "The Peaks",
   "Zanzibar & Islands",
 ];
+
+// The card grid sits inside the 1400px clamp, so that is the ceiling the trio
+// hint is written against.
+const CARD_SIZES = cardSizes(1400);
 
 export default function ParksPage() {
   const db = useFirestore();
@@ -162,10 +166,11 @@ export default function ParksPage() {
                       : n === 2
                         ? "grid-cols-1 md:grid-cols-2 max-w-3xl mx-auto"
                         : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3";
+                    const sizes = n === 1 ? CARD_SIZES.single : n === 2 ? CARD_SIZES.pair : CARD_SIZES.trio;
                     return (
                       <div className={`grid gap-6 md:gap-8 ${cols}`}>
                         {group.items.map((park: any, i) => (
-                          <ParkCard key={park.id} park={park} index={i} />
+                          <ParkCard key={park.id} park={park} index={i} sizes={sizes} />
                         ))}
                       </div>
                     );

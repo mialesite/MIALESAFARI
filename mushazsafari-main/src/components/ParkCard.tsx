@@ -81,7 +81,25 @@ export function ParkMiniMap({ shapeKeys }: { shapeKeys: string[] }) {
   );
 }
 
-export function ParkCard({ park, index, badge }: { park: any; index: number; badge?: string }) {
+// A card's `sizes` hint has to describe the box it really lands in, and that
+// box depends on which group it is in: three per row fills the padded
+// container, a pair sits on the 768px max-w-3xl measure, a lone card on the
+// 448px max-w-md. The trio's ceiling is the container clamp, which /parks sets
+// at 1400 and /destinations at 1600, so it is passed in rather than assumed.
+//
+// The phone branch stops at 340px instead of naming the honest box. At 390 the
+// card really is 342 CSS px wide, and 342 x 3 clears the 1024 rung by two
+// pixels, so the browser buys 1280: 30% more bytes for 6% more detail. 340 x 3
+// is 1020, and that is the rung the tile was always asking for.
+export const cardSizes = (clamp: number) => ({
+  trio: `(min-width: 1024px) min(33.333vw - 85px, ${Math.round((clamp - 64) / 3)}px), (min-width: 768px) calc(50vw - 64px), min(calc(100vw - 48px), 340px)`,
+  pair: "(min-width: 768px) min(calc(50vw - 64px), 368px), min(calc(100vw - 48px), 340px)",
+  single: "(min-width: 496px) 448px, min(calc(100vw - 48px), 340px)",
+});
+
+const DEFAULT_SIZES = cardSizes(1400).trio;
+
+export function ParkCard({ park, index, badge, sizes = DEFAULT_SIZES }: { park: any; index: number; badge?: string; sizes?: string }) {
   const facts = parkFacts(park.name);
   const shapeKeys = SHAPE_KEYS_BY_DEST[park.name] || [];
   const hasShape = shapeKeys.length > 0 && shapeKeys.some((k) => PARK_SHAPES.some((s) => s.key === k));
@@ -99,7 +117,7 @@ export function ParkCard({ park, index, badge }: { park: any; index: number; bad
         src={asset.src}
         alt={asset.alt || park.name}
         fill
-        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+        sizes={sizes}
         className="object-cover transition-transform duration-[4000ms] ease-out group-hover:scale-[1.06]"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-black/5 pointer-events-none" />

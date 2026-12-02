@@ -224,7 +224,7 @@ function SafariCollection() {
                       alt={tour.title}
                       fill quality={70}
                       className="object-cover transition-transform duration-1000 group-hover:scale-110"
-                      sizes="(min-width: 1024px) 32vw, (min-width: 768px) 48vw, 70vw"
+                      sizes="(min-width: 1024px) calc(33.333vw - 85px), (min-width: 768px) calc(50vw - 80px), 85vw"
                     />
                     <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(13,26,18,0.94),rgba(13,26,18,0.42)_38%,rgba(13,26,18,0.08)_68%,transparent_86%)]" />
 

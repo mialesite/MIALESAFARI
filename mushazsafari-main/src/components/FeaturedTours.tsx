@@ -70,7 +70,14 @@ export const FeaturedTours = () => {
                       fill
                       quality={70}
                       className="object-cover transition-transform duration-1000 group-hover:scale-110"
-                      sizes="(min-width: 1024px) 32vw, (min-width: 768px) 48vw, 70vw"
+                      // The card is 427px at 1440 (three columns inside
+                      // md:px-12 with 32px gaps), 320px at 768 and 342px at 390.
+                      // The old 32vw/48vw/70vw asked for 461, 369 and 273, so
+                      // desktop paid the 1024 rung for an 810 pixel need and
+                      // tablet paid 768 for 640. Mobile stays at 85vw: the
+                      // honest 342 would clear 1026 and jump to the 1280 rung
+                      // for two pixels more than 1024 already delivers.
+                      sizes="(min-width: 1024px) calc(33.333vw - 54px), (min-width: 768px) calc(50vw - 64px), 85vw"
                     />
                     <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(36,66,46,0.96),rgba(36,66,46,0.78)_30%,rgba(36,66,46,0.15)_62%,transparent_80%)]" />
 

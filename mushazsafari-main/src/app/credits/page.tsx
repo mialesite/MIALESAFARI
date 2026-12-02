@@ -70,8 +70,9 @@ export default function PhotoCreditsPage() {
                     alt={asset.alt}
                     fill
                     loading="lazy"
+                    quality={70}
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                    sizes="(min-width: 1024px) min(25vw - 60px, 338px), (min-width: 768px) calc(33.333vw - 43px), (min-width: 640px) calc(50vw - 32px), calc(50vw - 30px)"
                   />
                 </div>
                 <figcaption className="p-4 text-[11px] md:text-xs text-white/55 font-light leading-snug">
@@ -104,6 +105,9 @@ export default function PhotoCreditsPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* The phone branch stops at 340px, not the honest 342: at DPR 3 the
+                extra two pixels push the request from the 1024 rung to 1280,
+                which is 30% more bytes for 6% more detail. */}
             {commons.map((asset) => (
               <article
                 key={asset.id}
@@ -115,8 +119,9 @@ export default function PhotoCreditsPage() {
                     alt={asset.alt}
                     fill
                     loading="lazy"
+                    quality={70}
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    sizes="(min-width: 1024px) min(33.333vw - 80px, 451px), (min-width: 768px) calc(50vw - 60px), (min-width: 640px) calc(50vw - 36px), min(calc(100vw - 48px), 340px)"
                   />
                   <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-safari-green/75 border border-white/15 backdrop-blur-md text-white text-[9px] font-space font-bold uppercase tracking-widest">
                     {asset.license}
@@ -157,7 +162,26 @@ export default function PhotoCreditsPage() {
           <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-9 gap-2">
             {operator.map((asset) => (
               <div key={asset.id} className="relative aspect-square rounded-xl overflow-hidden bg-safari-sand/20" title={asset.alt}>
-                <Image src={asset.src} alt={asset.alt} fill loading="lazy" className="object-cover" sizes="16vw" />
+                {/*
+                  Sixty-plus of these sit on one page, so the hint is worth
+                  writing against the measured box: nine columns inside lg:px-24
+                  leave 132px at 1440, while the old 16vw asked for 230 and put
+                  every thumbnail on the 640 rung for pixels nobody displays.
+                  The 148px ceiling is where the 1400px container stops growing.
+                  On a phone the honest box is 109px, and 109 x 3 lands just past
+                  the 320 rung, so 72 tiles would step up to 420 and cost 452 KB
+                  for pixels a thumbnail this small cannot show. The last branch
+                  is capped at 105px to keep them on 320.
+                */}
+                <Image
+                  src={asset.src}
+                  alt={asset.alt}
+                  fill
+                  loading="lazy"
+                  quality={70}
+                  className="object-cover"
+                  sizes="(min-width: 1024px) min(11.111vw - 28px, 148px), (min-width: 768px) calc(16.667vw - 23px), (min-width: 640px) calc(25vw - 18px), min(calc(33.333vw - 21px), 105px)"
+                />
               </div>
             ))}
           </div>

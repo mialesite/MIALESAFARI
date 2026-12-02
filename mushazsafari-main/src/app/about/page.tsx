@@ -252,12 +252,14 @@ export default function AboutPage() {
               href="/destinations"
               className="group relative flex-1 min-h-[340px] md:min-h-[420px] rounded-[2rem] overflow-hidden flex flex-col justify-end transition-all duration-500 hover:shadow-xl hover:shadow-primary/25"
             >
+              {/* Every phone branch here stops at 340px rather than the honest
+                  box width; see the note on cardSizes in ParkCard.tsx. */}
               <Image
                 src={focusImage.src}
                 alt={focusImage.alt}
                 fill
                 quality={70}
-                sizes="(min-width: 1024px) 50vw, 92vw"
+                sizes="(min-width: 1024px) min(50vw - 144px, 652px), (min-width: 768px) calc(100vw - 96px), min(calc(100vw - 48px), 340px)"
                 className="object-cover transition-transform duration-[4000ms] ease-out group-hover:scale-[1.06]"
               />
               <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(36,66,46,0.96),rgba(36,66,46,0.72)_32%,rgba(36,66,46,0.12)_68%,transparent_88%)]" />
@@ -281,7 +283,7 @@ export default function AboutPage() {
                 alt={reachImage.alt}
                 fill
                 quality={70}
-                sizes="(min-width: 1024px) 50vw, 92vw"
+                sizes="(min-width: 1024px) min(50vw - 144px, 652px), (min-width: 768px) calc(100vw - 96px), min(calc(100vw - 48px), 340px)"
                 className="object-cover transition-transform duration-[4000ms] ease-out group-hover:scale-[1.06]"
               />
               <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(36,66,46,0.96),rgba(36,66,46,0.72)_32%,rgba(36,66,46,0.12)_68%,transparent_88%)]" />
@@ -305,7 +307,7 @@ export default function AboutPage() {
                 alt={gorgeImage.alt}
                 fill
                 quality={70}
-                sizes="(min-width: 768px) 100vw, 90vw"
+                sizes="(min-width: 1024px) min(100vw - 192px, 1400px), (min-width: 768px) calc(100vw - 96px), min(calc(100vw - 48px), 340px)"
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-primary/25 to-transparent" />
@@ -379,7 +381,7 @@ export default function AboutPage() {
                     alt={circuit.image.alt}
                     fill
                     quality={60}
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 88vw"
+                    sizes="(min-width: 1024px) min(25vw - 60px, 338px), (min-width: 768px) calc(50vw - 56px), (min-width: 640px) calc(50vw - 32px), min(calc(100vw - 48px), 340px)"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                   />
                   <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(36,66,46,0.96),rgba(36,66,46,0.78)_30%,rgba(36,66,46,0.15)_62%,transparent_80%)]" />
@@ -418,7 +420,7 @@ export default function AboutPage() {
                 alt={processImage.alt}
                 fill
                 quality={70}
-                sizes="(max-width: 1023px) 100vw, 42vw"
+                sizes="(min-width: 1024px) min(41.667vw - 127px, 537px), (min-width: 768px) calc(100vw - 96px), min(calc(100vw - 48px), 340px)"
                 className="object-cover"
               />
             </div>

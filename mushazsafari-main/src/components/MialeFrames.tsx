@@ -89,9 +89,15 @@ export const MialeFrames = () => {
                 width={frame.width}
                 height={frame.height}
                 loading="lazy"
-                quality={75}
+                quality={70}
                 className="w-full h-auto object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
-                sizes="(min-width: 768px) 33vw, 50vw"
+                // Measured against the real box, not guessed: three columns
+                // inside lg:px-24 with 16px gaps leave 405px at 1440, two
+                // columns inside md:px-12 leave 213px at 768, and the mobile
+                // pair inside px-6 with 12px gaps leave 165px at 390. The
+                // previous 33vw/50vw asked for 475 and 195, which pushed every
+                // desktop tile up a whole rung.
+                sizes="(min-width: 1024px) calc(33.333vw - 75px), (min-width: 768px) calc(33.333vw - 43px), calc(50vw - 30px)"
               />
               <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 p-4 md:p-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[linear-gradient(to_top,rgba(15,15,15,0.92),transparent)]">
                 <p className="text-[11px] md:text-xs text-white/80 font-light leading-snug">{frame.alt}</p>

@@ -2,7 +2,7 @@
 
 import { Navbar } from "@/components/Navbar";
 import { CircuitMap } from "@/components/CircuitMap";
-import { ParkCard } from "@/components/ParkCard";
+import { ParkCard, cardSizes } from "@/components/ParkCard";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -58,6 +58,9 @@ const HERO_ALT: Record<"All" | DestinationsCircuit, string> = {
   "Zanzibar & Islands": "A turquoise lagoon ringed by coastal forest",
   "The Peaks": "The snows on the summit of Kilimanjaro",
 };
+
+// Same group shapes as /parks, measured against this page's 1600px container.
+const CARD_SIZES = cardSizes(1600);
 
 export function DestinationsView({ circuit }: { circuit: "All" | DestinationsCircuit }) {
   const db = useFirestore();
@@ -281,10 +284,11 @@ export function DestinationsView({ circuit }: { circuit: "All" | DestinationsCir
                     : n === 2
                       ? "grid-cols-1 md:grid-cols-2 max-w-3xl mx-auto"
                       : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3";
+                  const sizes = n === 1 ? CARD_SIZES.single : n === 2 ? CARD_SIZES.pair : CARD_SIZES.trio;
                   return (
                     <div className={`grid gap-6 md:gap-8 ${cols}`}>
                       {group.items.map((dest: any, i) => (
-                        <ParkCard key={dest.id} park={dest} index={i} />
+                        <ParkCard key={dest.id} park={dest} index={i} sizes={sizes} />
                       ))}
                     </div>
                   );
