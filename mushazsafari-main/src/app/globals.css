@@ -118,3 +118,75 @@ html.lenis {
 .reveal-up.active {
   @apply opacity-100 translate-y-0;
 }
+
+/*
+ * Script coverage. Cormorant and Plus Jakarta carry Latin only, so a Chinese or
+ * Arabic page has to be told which face to read in. That stack is composed in
+ * [locale]/layout.tsx, on the same element next/font writes its families onto: a
+ * rule here could not put the Latin faces at the tail of the stack it was
+ * replacing, because a custom property cannot reference its own name and the
+ * browser drops the entire declaration instead of applying half of it.
+ *
+ * Han glyphs come from the operating system: Songti and PingFang on Apple,
+ * Microsoft YaHei on Windows, Noto on Android. A self-hosted CJK serif would add
+ * roughly a megabyte to pages that are already picture-heavy, and the system
+ * faces are the ones a Chinese reader has chosen for themselves.
+ *
+ * Arabic ships as two subset variable faces (public/fonts/arabic.css, linked only
+ * by the Arabic layout): Naskh for display where the brand's serif voice matters,
+ * Sans for UI copy at 10-14px where naskh turns to mush. Each is trimmed to the
+ * Arabic block, so Latin runs inside Arabic sentences still read in the brand
+ * faces rather than whatever the operating system reaches for.
+ */
+
+/*
+ * Letter-spacing is the one Latin habit that breaks the other two scripts: it
+ * pulls Arabic cursive joins apart and turns Han characters into a picket fence.
+ * Every tracked label in the design inherits from these classes, so the fix
+ * belongs here rather than at each call site.
+ */
+html[data-locale="ar"] [class*="tracking-"] {
+  letter-spacing: 0;
+}
+
+html[data-locale="zh"] [class*="tracking-"] {
+  letter-spacing: 0.05em;
+}
+
+/* Italic is the other Latin habit that does not travel: Arabic has no slanted
+ * form, and the browser manufactures one by shearing the word, which snaps the
+ * cursive joins the script depends on. Switching synthesis off also stops a
+ * `font-light` label from faking a weight below the 400 the face starts at. */
+html[data-locale="ar"] {
+  font-synthesis: none;
+}
+
+/* Naskh needs more leading than Latin to stay legible, and Arabic runs taller overall. */
+html[data-locale="ar"] p,
+html[data-locale="ar"] li {
+  line-height: 1.85;
+}
+
+html[data-locale="zh"] p,
+html[data-locale="zh"] li {
+  line-height: 1.9;
+}
+
+/* Directional glyphs: in a right-to-left reading order "forward" points left.
+ * Flipping with the `scale` property rather than `transform` leaves the Tailwind
+ * translate utilities on the same icon (the hover nudge) working. */
+html[dir="rtl"] svg[class*="lucide-arrow-right"],
+html[dir="rtl"] svg[class*="lucide-arrow-left"],
+html[dir="rtl"] svg[class*="lucide-chevron-right"],
+html[dir="rtl"] svg[class*="lucide-chevron-left"],
+html[dir="rtl"] svg[class*="lucide-arrow-up-right"],
+html[dir="rtl"] svg[class*="lucide-external-link"] {
+  scale: -1 1;
+}
+
+/* Latin values inside Arabic sentences (phone numbers, emails, URLs) keep their own order. */
+html[dir="rtl"] bdi,
+html[dir="rtl"] .ltr-value {
+  direction: ltr;
+  unicode-bidi: isolate;
+}

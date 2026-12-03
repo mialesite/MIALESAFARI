@@ -52,6 +52,9 @@ const STEPS = [
 
 const fieldCls = "h-12 rounded-xl bg-muted/40 border-muted/80 hover:border-secondary/50 focus-visible:ring-secondary focus-visible:border-secondary transition-colors";
 
+// Latin-only values keep their own order inside the Arabic dialog.
+const ltrValueCls = "ltr-value text-start";
+
 const COUNTRIES = [
   { name: "Afghanistan", flag: "🇦🇫" }, { name: "Albania", flag: "🇦🇱" }, { name: "Algeria", flag: "🇩🇿" }, { name: "Andorra", flag: "🇦🇩" },
   { name: "Angola", flag: "🇦🇴" }, { name: "Antigua and Barbuda", flag: "🇦🇬" }, { name: "Australia", flag: "🇦🇺" }, { name: "Austria", flag: "🇦🇹" },
@@ -65,7 +68,7 @@ const COUNTRIES = [
 ].sort((a, b) => a.name.localeCompare(b.name));
 
 export const BookingDialog = ({ children }: BookingDialogProps) => {
-  const { t } = useLanguage();
+  const { t, dx } = useLanguage();
   const [step, setStep] = useState(1);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -250,16 +253,16 @@ export const BookingDialog = ({ children }: BookingDialogProps) => {
               <form onSubmit={handleSubmit} className="flex-1 flex flex-col">
                 <div className="flex-1 mb-8">
                   <AnimatePresence mode="wait">
-                    <motion.div key={step} initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 }}>
+                    <motion.div key={step} initial={{ opacity: 0, x: 10 * dx }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 * dx }}>
                       {step === 1 && (
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <Label className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">{t("bk.startDate")}</Label>
-                            <Input type="date" min={today} className={fieldCls} value={formData.startDate} onChange={e => setFormData(p => ({...p, startDate: e.target.value}))} />
+                            <Input type="date" min={today} className={cn(fieldCls, ltrValueCls)} value={formData.startDate} onChange={e => setFormData(p => ({...p, startDate: e.target.value}))} />
                           </div>
                           <div className="space-y-2">
                             <Label className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">{t("bk.departure")}</Label>
-                            <Input type="date" min={formData.startDate || today} className={fieldCls} value={formData.endDate} onChange={e => setFormData(p => ({...p, endDate: e.target.value}))} />
+                            <Input type="date" min={formData.startDate || today} className={cn(fieldCls, ltrValueCls)} value={formData.endDate} onChange={e => setFormData(p => ({...p, endDate: e.target.value}))} />
                           </div>
                         </div>
                       )}
@@ -275,7 +278,7 @@ export const BookingDialog = ({ children }: BookingDialogProps) => {
                               >
                                 {formData.nationality ? (
                                   <span className="flex items-center gap-2 text-primary font-medium">
-                                    <span>{COUNTRIES.find(c => c.name === formData.nationality)?.flag}</span> {formData.nationality}
+                                    <span className="flex items-center gap-2 text-primary font-medium"><bdi>{COUNTRIES.find(c => c.name === formData.nationality)?.flag} {formData.nationality}</bdi></span>
                                   </span>
                                 ) : (
                                   <span className="text-muted-foreground">{t("bk.selectCountry")}</span>
@@ -284,9 +287,9 @@ export const BookingDialog = ({ children }: BookingDialogProps) => {
                               </button>
                               
                               {nationalityOpen && (
-                                <div className="absolute top-full left-0 right-0 z-50 mt-2 bg-white ring-1 ring-muted shadow-2xl rounded-2xl overflow-hidden flex flex-col">
+                                <div className="absolute top-full inset-x-0 z-50 mt-2 bg-white ring-1 ring-muted shadow-2xl rounded-2xl overflow-hidden flex flex-col">
                                   <div className="p-3 border-b border-muted flex items-center gap-2 bg-muted/10 shrink-0">
-                                    <Search className="w-4 h-4 text-muted-foreground" />
+                                    <Search className="w-4 h-4 text-muted-foreground shrink-0" />
                                     <Input
                                       placeholder={t("bk.search")}
                                       value={nationalitySearch}
@@ -304,11 +307,11 @@ export const BookingDialog = ({ children }: BookingDialogProps) => {
                                           type="button" 
                                           onClick={() => { setFormData(p => ({...p, nationality: c.name})); setNationalityOpen(false); }}
                                           className={cn(
-                                            "flex w-full items-center gap-2 px-3 py-2 text-sm rounded-lg transition-colors text-left",
+                                            "flex w-full items-center gap-2 px-3 py-2 text-sm rounded-lg transition-colors text-start",
                                             formData.nationality === c.name ? "bg-secondary/10 text-primary font-medium" : "hover:bg-muted"
                                           )}
                                         >
-                                          <span>{c.flag}</span> {c.name}
+                                          <bdi>{c.flag} {c.name}</bdi>
                                         </button>
                                       ))}
                                     </div>
@@ -321,11 +324,11 @@ export const BookingDialog = ({ children }: BookingDialogProps) => {
                           <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-2">
                               <Label className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">{t("bk.adults")}</Label>
-                              <Input type="number" min="1" className={fieldCls} value={formData.adults} onChange={e => setFormData(p => ({...p, adults: e.target.value}))} />
+                              <Input type="number" min="1" className={cn(fieldCls, ltrValueCls)} value={formData.adults} onChange={e => setFormData(p => ({...p, adults: e.target.value}))} />
                             </div>
                             <div className="space-y-2">
                               <Label className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">{t("bk.children")}</Label>
-                              <Input type="number" min="0" className={fieldCls} value={formData.children} onChange={e => setFormData(p => ({...p, children: e.target.value}))} />
+                              <Input type="number" min="0" className={cn(fieldCls, ltrValueCls)} value={formData.children} onChange={e => setFormData(p => ({...p, children: e.target.value}))} />
                             </div>
                           </div>
                         </div>
@@ -337,7 +340,7 @@ export const BookingDialog = ({ children }: BookingDialogProps) => {
                               const active = formData.tier === tier;
                               return (
                                 <button key={tier} type="button" onClick={() => setFormData(p => ({...p, tier}))} className={cn(
-                                  "p-4 rounded-2xl border-2 text-left transition-all duration-300",
+                                  "p-4 rounded-2xl border-2 text-start transition-all duration-300",
                                   active ? "border-secondary bg-secondary shadow-lg shadow-secondary/30" : "border-transparent bg-muted/20 hover:border-secondary/40"
                                 )}>
                                   <p className={cn("font-serif font-bold", active ? "text-white" : "text-primary")}>{tierLabel(tier)}</p>
@@ -348,8 +351,8 @@ export const BookingDialog = ({ children }: BookingDialogProps) => {
                           <div className="space-y-2">
                             <Label className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">{t("bk.budget")}</Label>
                             <div className="relative">
-                              <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                              <Input type="number" required placeholder={t("bk.budgetPlaceholder")} className={cn(fieldCls, "pl-10")} value={formData.budget} onChange={e => setFormData(p => ({...p, budget: e.target.value}))} />
+                              <DollarSign className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                              <Input type="number" required placeholder={t("bk.budgetPlaceholder")} className={cn(fieldCls, ltrValueCls, "ps-10")} value={formData.budget} onChange={e => setFormData(p => ({...p, budget: e.target.value}))} />
                             </div>
                           </div>
                           <div className="p-5 bg-primary rounded-2xl text-white">
@@ -363,18 +366,18 @@ export const BookingDialog = ({ children }: BookingDialogProps) => {
                             <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center gap-x-6 gap-y-2">
                               {formData.startDate && formData.endDate && (
                                 <span className="flex items-center gap-2 text-xs text-white/70">
-                                  <CalendarIcon className="w-3.5 h-3.5 text-secondary" />
-                                  {fmtDate(formData.startDate)} - {fmtDate(formData.endDate)}
+                                  <CalendarIcon className="w-3.5 h-3.5 shrink-0 text-secondary" />
+                                  <bdi>{fmtDate(formData.startDate)} - {fmtDate(formData.endDate)}</bdi>
                                 </span>
                               )}
                               {formData.nationality && (
                                 <span className="flex items-center gap-2 text-xs text-white/70">
-                                  <Globe className="w-3.5 h-3.5 text-secondary" />
-                                  {formData.nationality}
+                                  <Globe className="w-3.5 h-3.5 shrink-0 text-secondary" />
+                                  <bdi>{formData.nationality}</bdi>
                                 </span>
                               )}
                               <span className="flex items-center gap-2 text-xs text-white/70">
-                                <Crown className="w-3.5 h-3.5 text-secondary" />
+                                <Crown className="w-3.5 h-3.5 shrink-0 text-secondary" />
                                 {tierLabel(formData.tier)}
                               </span>
                             </div>
@@ -390,7 +393,7 @@ export const BookingDialog = ({ children }: BookingDialogProps) => {
                             </div>
                             <div className="space-y-2">
                               <Label className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">{t("bk.email")}</Label>
-                              <Input type="email" required value={formData.email} onChange={e => setFormData(p => ({...p, email: e.target.value}))} placeholder={t("bk.emailPlaceholder")} className={fieldCls} />
+                              <Input type="email" required value={formData.email} onChange={e => setFormData(p => ({...p, email: e.target.value}))} placeholder={t("bk.emailPlaceholder")} className={cn(fieldCls, ltrValueCls)} />
                             </div>
                           </div>
                           <div className="space-y-2">
@@ -405,11 +408,11 @@ export const BookingDialog = ({ children }: BookingDialogProps) => {
 
                 <div className="flex justify-between items-center pt-6 border-t border-muted bg-safari-white mt-auto shrink-0">
                   <Button type="button" variant="ghost" onClick={prevStep} disabled={step === 1 || loading} className="text-muted-foreground font-space font-bold uppercase tracking-widest text-[10px]">
-                    <ArrowLeft className="w-4 h-4 mr-2" /> {t("bk.back")}
+                    <ArrowLeft className="w-4 h-4 me-2" /> {t("bk.back")}
                   </Button>
                   <Button type="submit" disabled={loading} className="rounded-full bg-secondary text-white hover:bg-primary px-10 h-12 font-space font-bold uppercase tracking-widest text-[10px] shadow-lg shadow-secondary/25">
-                    {loading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : (step === 4 ? t("bk.requestQuote") : t("bk.continue"))}
-                    {step < 4 && <ArrowRight className="ml-2 w-4 h-4" />}
+                    {loading ? <Loader2 className="w-4 h-4 animate-spin me-2" /> : (step === 4 ? t("bk.requestQuote") : t("bk.continue"))}
+                    {step < 4 && <ArrowRight className="ms-2 w-4 h-4" />}
                   </Button>
                 </div>
               </form>

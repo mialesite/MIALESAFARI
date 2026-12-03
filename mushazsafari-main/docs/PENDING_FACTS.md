@@ -10,8 +10,10 @@ real value before it is shown to a customer.
 - [ ] Business / TRA licence number
 - [ ] TATO (Tanzania Association of Tour Operators) membership number, and whether to name it
 - [ ] TTB (Tanzania Tourist Board) licence number
-- [ ] Year the business started operating (the "15+ years / 500+ private journeys" band on the
-      homepage has been deleted; supply the real numbers and it can come back)
+- [ ] Year the business started operating. Nothing on the site claims a company age now: the
+      homepage's "15+ Years of experience" was removed on 2026-12-03 and the fifteen years that is
+      confirmed is Mr Jamal's guiding experience, published against his name on `/about`. Supply the
+      real starting year and a company figure can go back.
 - [ ] Physical office wording: currently "Sombetini JR, Arusha" in the contact section and map pin
 - [ ] Which email aliases are real and monitored (`info@mialesafari.com` is used everywhere;
       `reservations@` / `accounts@` are not asserted anywhere yet)
@@ -58,6 +60,17 @@ removed, and what replaced it:
 
 ## People
 
+- [x] Mr Jamal, named on 2026-12-02: fifteen years of guiding experience, and a wildlife
+      photographer. He is the face in the foreground of `selfie-in-the-safari-vehicle`; the
+      second face, in the doorway behind him, is Mr Lawis. Nothing yet states which frames
+      either of them shot.
+- [x] Published on 2026-12-03: `/about` now carries a people block giving Jamal his name, his
+      frame, the fifteen years and the two roles ("Guide · Wildlife photographer"). The caption
+      names Mr Lawis as the second face and stops there, because no role was given for him. The
+      other eight team frames remain off every page.
+- [ ] Whether Mr Lawis gets a role, a line, and a frame of his own.
+- [ ] The other eight team frames show two further men, still unnamed: one in a grey hoodie
+      with the cam-wrapped telephoto, one in a purple t-shirt against the MIALE wheel covers.
 - [ ] Founder / lead guide names and the credentials that may be published
 - [ ] Photographer credits for the operator archive images, if any are owed
 - [ ] Named, verifiable reviews with the platform they came from (Google, TripAdvisor) and permission
@@ -82,7 +95,8 @@ removed, and what replaced it:
       heroes are not upscaled
 - [ ] A square version of the brand mark for the app icon and favicon (current icon is the
       wordmark cropped)
-- [ ] Model releases for the 9 people frames that were excluded from the library
+- [ ] Model releases for the 9 people frames. One of them, `selfie-in-the-safari-vehicle`, is now
+      published on `/about`; the other eight are still unused.
 - [ ] Hero dimming: the live Firestore slides store "Overlay Dimming" 0.6, which the public hero
       renders as `brightness(0.4)` and crushes the photograph. Lower it in Admin → Hero (values
       around 0.25–0.35 keep the headline legible) rather than editing the formula, because the
@@ -105,9 +119,10 @@ actually implements. Three sentences go slightly beyond that and need the owner'
       against how bookings are actually taken.
 
 Sections the two reference About pages carry, blocked on the lists above rather than on code:
-founding year and ownership in the hero eyebrow and facts band, a "Meet the guides" block with
-photographs (the 9 people frames are still excluded from the library), camp and lodge partners,
-licence/TATO/TTB numbers, and a reviews strip. Supplying any one of them unlocks that block.
+founding year and ownership in the hero eyebrow and facts band, a fuller "Meet the guides" roster
+(one profile, Mr Jamal, is live as of 2026-12-03; the other eight people frames are still unused),
+camp and lodge partners, licence/TATO/TTB numbers, and a reviews strip. Supplying any one of them
+unlocks that block.
 
 Separately, `/terms` and `/privacy` referred to the company as **Mushaz Safari**. That name is gone
 from every page, but the registered legal name is still needed before the two documents are
@@ -130,7 +145,12 @@ reviewed and dated.
 Each of these was an unverifiable statement or template filler in customer-facing copy. All of them
 can come back the moment the real fact exists.
 
-- [ ] Homepage band "15+ years / 500+ private journeys" now reads Arusha / Tanzania / On paper.
+- [x] Homepage band "15+ years / 500+ private journeys": both figures are now gone from the
+      homepage. The journeys number was deleted in the 2026-11-22 pass; `ed.fact1`, which still read
+      **"15+ Years of experience"** on 2026-12-02, was replaced on 2026-12-03 with "Enquiry first /
+      Nothing off a shelf". The company-age claim was unverifiable, and the only fifteen years
+      confirmed belongs to Mr Jamal, who now carries it in his profile on `/about`. It returns to the
+      homepage the moment the desk confirms the company's own starting year.
 - [ ] Homepage trust band claimed an "Exclusive 4x4 fleet", "seamless bush flight transfers" and
       "Elite naturalists born and raised in the heart of Tanzania". Replaced with what the site
       actually does. The fleet list and guide credentials unlock the originals.

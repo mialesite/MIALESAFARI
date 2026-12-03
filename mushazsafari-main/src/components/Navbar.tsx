@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/LocaleLink";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -12,12 +12,22 @@ import { mediaFor } from "@/lib/media";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/LanguageContext";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { NAV_TRANSLATIONS } from "@/lib/i18n";
+import { NAV_LABELS } from "@/lib/i18n";
+import { stripLocale } from "@/lib/locales";
 
-// Lazy load BookingDialog to save RAM during initial landing
+// Lazy load BookingDialog to save RAM during initial landing. The fallback pill
+// renders inside Navbar's own provider subtree, so it can read `t()` and carries
+// the reader's language instead of a hardcoded English word.
+const LoadingPill = () => {
+  const { t } = useLanguage();
+  return (
+    <Button className="rounded-full px-8 text-[10px] font-space font-bold uppercase tracking-widest h-12 opacity-50">{t("nav.loading")}</Button>
+  );
+};
+
 const BookingDialog = dynamic(() => import("./BookingDialog").then(mod => mod.BookingDialog), {
   ssr: false,
-  loading: () => <Button className="rounded-full px-8 text-[10px] font-space font-bold uppercase tracking-widest h-12 opacity-50">Loading...</Button>
+  loading: () => <LoadingPill />,
 });
 
 // Pages that open with a dark hero picture or the deep green header band.
@@ -110,9 +120,12 @@ function hrefOf(item: NavItem) {
 
 export const Navbar = () => {
   const pathname = usePathname();
-  const { lang, t } = useLanguage();
+  // Every test below is about the page, not the language it is read in, so the
+  // locale prefix comes off before anything compares a route.
+  const route = stripLocale(pathname || "/");
+  const { lang, t, dx } = useLanguage();
   // Route and query values stay English; only the rendered text translates.
-  const nav = (text: string) => (lang === "sw" ? NAV_TRANSLATIONS[text] ?? text : text);
+  const nav = (text: string) => NAV_LABELS[lang][text] ?? text;
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
@@ -160,10 +173,10 @@ export const Navbar = () => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [openGroup]);
 
-  const solid = scrolled || !DARK_TOP_BANDS.some((re) => re.test(pathname || "/"));
+  const solid = scrolled || !DARK_TOP_BANDS.some((re) => re.test(route));
 
   const activeGroup = (() => {
-    const p = pathname || "/";
+    const p = route;
     if (p.startsWith("/destinations")) return "Destinations";
     if (p.startsWith("/parks")) return "Parks";
     if (p.startsWith("/itineraries")) return "Expeditions";
@@ -177,7 +190,7 @@ export const Navbar = () => {
 
   const triggerClass = cn(
     "relative flex items-center gap-1.5 whitespace-nowrap text-[10px] uppercase tracking-[0.4em] font-space font-bold transition-all duration-500 hover:text-secondary focus-visible:outline-none",
-    "after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-secondary after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:after:scale-x-100",
+    "after:absolute after:-bottom-1.5 after:start-0 after:h-px after:w-full after:origin-left rtl:after:origin-right after:scale-x-0 after:bg-secondary after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:after:scale-x-100",
     solid ? "text-primary" : "text-white/80"
   );
 
@@ -253,7 +266,7 @@ export const Navbar = () => {
 
                   <AnimatePresence>
                     {open && (
-                      <div className="absolute left-0 top-full pt-5">
+                      <div className="absolute start-0 top-full pt-5">
                         <motion.div
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
@@ -275,7 +288,7 @@ export const Navbar = () => {
                                       href={hrefOf(item)}
                                       className="group/item relative flex items-start rounded-xl px-3 py-2.5 transition-colors hover:bg-muted/60"
                                     >
-                                      <span className="absolute left-[7px] top-[18px] h-1 w-1 rounded-full bg-secondary opacity-0 transition-opacity duration-300 group-hover/item:opacity-100" />
+                                      <span className="absolute start-[7px] top-[18px] h-1 w-1 rounded-full bg-secondary opacity-0 transition-opacity duration-300 group-hover/item:opacity-100" />
                                       <span className="block min-w-0">
                                         <span className="block font-serif text-[15px] leading-snug text-primary transition-colors group-hover/item:text-secondary">
                                           {nav(item.label)}
@@ -302,7 +315,7 @@ export const Navbar = () => {
                                 className="object-cover transition-transform duration-700 group-hover/image:scale-105"
                               />
                               <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent" />
-                              <span className="absolute bottom-4 left-4 right-4 flex items-center gap-2 text-[9px] font-space font-bold uppercase tracking-[0.2em] text-white">
+                              <span className="absolute bottom-4 start-4 end-4 flex items-center gap-2 text-[9px] font-space font-bold uppercase tracking-[0.2em] text-white">
                                 {nav(group.href.label)}
                                 <ArrowRight className="w-3 h-3 transition-transform group-hover/image:translate-x-1" />
                               </span>
@@ -318,7 +331,7 @@ export const Navbar = () => {
             })}
 
             {NAV_LINKS.map((link) => {
-              const p = pathname || "/";
+              const p = route;
               const isActive = p === link.href || p.startsWith(`${link.href}/`);
               return (
                 <Link key={link.label} href={link.href} className={cn(triggerClass, isActive && "text-secondary")}>
@@ -352,7 +365,7 @@ export const Navbar = () => {
               "p-2 rounded-full lg:hidden transition-colors",
               solid ? "text-primary hover:bg-muted" : "text-white hover:bg-white/10"
             )}
-            aria-label="Open Menu"
+            aria-label={t("nav.aria.openMenu")}
           >
             <Menu className="w-5 h-5 md:w-6 md:h-6" />
           </button>
@@ -378,9 +391,9 @@ export const Navbar = () => {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, x: "100%" }}
+            initial={{ opacity: 0, x: `${100 * dx}%` }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: "100%" }}
+            exit={{ opacity: 0, x: `${100 * dx}%` }}
             transition={{ type: "spring", damping: 30, stiffness: 200 }}
             className="fixed inset-0 z-[60] overflow-y-auto bg-primary flex flex-col p-8 md:p-12 [-webkit-tap-highlight-color:transparent]"
           >
@@ -400,7 +413,7 @@ export const Navbar = () => {
                 <button
                   onClick={() => setMobileMenuOpen(false)}
                   className="text-white p-2 hover:bg-white/10 rounded-full transition-colors"
-                  aria-label="Close Menu"
+                  aria-label={t("nav.aria.closeMenu")}
                 >
                   <X className="w-6 h-6 md:w-8 md:h-8" />
                 </button>
@@ -423,7 +436,9 @@ export const Navbar = () => {
                         onClick={() => setMobileGroup(expanded ? null : group.name)}
                         className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-secondary hover:text-secondary"
                         aria-expanded={expanded}
-                        aria-label={`${expanded ? "Hide" : "Show"} ${group.name} links`}
+                        aria-label={t(expanded ? "nav.aria.hideLinks" : "nav.aria.showLinks", {
+                          group: nav(group.name),
+                        })}
                       >
                         <ChevronDown className={cn("w-4 h-4 transition-transform duration-300", expanded && "rotate-180")} />
                       </button>
@@ -488,13 +503,13 @@ export const Navbar = () => {
             <div className="mt-auto pt-10 border-t border-white/10 space-y-8">
               <div className="grid gap-3 text-[10px] md:text-[11px] font-space font-bold uppercase tracking-[0.25em] text-white/55">
                 <a href="tel:+255769333331" className="flex items-center gap-3 hover:text-secondary transition-colors">
-                  <Phone className="w-4 h-4 shrink-0" /> +255 769 333 331
+                  <Phone className="w-4 h-4 shrink-0" /> <bdi>+255 769 333 331</bdi>
                 </a>
                 <a href="mailto:info@mialesafari.com" className="flex items-center gap-3 hover:text-secondary transition-colors">
-                  <Mail className="w-4 h-4 shrink-0" /> info@mialesafari.com
+                  <Mail className="w-4 h-4 shrink-0" /> <bdi>info@mialesafari.com</bdi>
                 </a>
                 <a href="https://www.instagram.com/mialesafari" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-secondary transition-colors">
-                  <Instagram className="w-4 h-4 shrink-0" /> @mialesafari
+                  <Instagram className="w-4 h-4 shrink-0" /> <bdi>@mialesafari</bdi>
                 </a>
               </div>
               <BookingDialog>

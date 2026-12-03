@@ -2,14 +2,19 @@
 
 import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
+import { stripLocale } from "@/lib/locales";
+import { useLanguage } from "@/context/LanguageContext";
 
 export const WhatsAppButton = () => {
+  const { t } = useLanguage();
   const pathname = usePathname();
+  // The console is reached at the bare path, but a rewrite can hand back /en/admin.
+  const route = stripLocale(pathname || "/");
   const phoneNumber = "255769333331";
   const whatsappUrl = `https://wa.me/${phoneNumber}`;
 
   // Hide on admin routes
-  if (pathname?.startsWith("/admin")) {
+  if (route.startsWith("/admin")) {
     return null;
   }
 
@@ -22,11 +27,11 @@ export const WhatsAppButton = () => {
       animate={{ scale: 1, opacity: 1 }}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.9 }}
-      className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-secondary text-white rounded-full shadow-2xl hover:bg-accent transition-all duration-300 group shadow-secondary/30"
-      aria-label="Chat on WhatsApp"
+      className="fixed bottom-6 end-6 z-50 flex items-center justify-center w-14 h-14 bg-secondary text-white rounded-full shadow-2xl hover:bg-accent transition-all duration-300 group shadow-secondary/30"
+      aria-label={t("wa.tooltip")}
     >
-      <div className="absolute right-full mr-4 px-3 py-1.5 bg-white text-primary text-[10px] font-space font-bold uppercase tracking-widest rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none border border-muted">
-        Chat on WhatsApp
+      <div className="absolute right-full rtl:left-full rtl:right-auto me-4 rtl:ml-4 rtl:mr-0 px-3 py-1.5 bg-white text-primary text-[10px] font-space font-bold uppercase tracking-widest rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none border border-muted">
+        {t("wa.tooltip")}
       </div>
       <svg
         viewBox="0 0 24 24"

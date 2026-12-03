@@ -2,6 +2,7 @@
 
 import { useLanguage } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
+import { LOCALES, LOCALE_SHORT, LOCALE_LABEL, type SiteLanguage } from "@/lib/locales";
 
 type LanguageSwitcherProps = {
   // "light" sits on the white scrolled bar, "dark" on the transparent hero band and the drawer.
@@ -20,14 +21,16 @@ export function LanguageSwitcher({ tone }: LanguageSwitcherProps) {
         tone === "light" ? "border-muted" : "border-white/20"
       )}
     >
-      {(["en", "sw"] as const).map((code) => (
+      {LOCALES.map((code: SiteLanguage) => (
         <button
           key={code}
           type="button"
           onClick={() => setLang(code)}
           aria-pressed={lang === code}
+          title={LOCALE_LABEL[code]}
+          lang={code}
           className={cn(
-            "h-full px-3 text-[9px] font-space font-bold uppercase tracking-[0.2em] transition-all duration-300",
+            "h-full px-2.5 text-[9px] font-space font-bold uppercase tracking-[0.18em] transition-all duration-300",
             lang === code
               ? "bg-secondary text-white"
               : tone === "light"
@@ -35,7 +38,7 @@ export function LanguageSwitcher({ tone }: LanguageSwitcherProps) {
                 : "text-white/55 hover:text-secondary"
           )}
         >
-          {code === "en" ? "EN" : "SW"}
+          {LOCALE_SHORT[code]}
         </button>
       ))}
     </div>

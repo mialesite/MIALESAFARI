@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/LocaleLink";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -10,6 +10,7 @@ import { useFirestore } from "@/firebase";
 import { useToast } from "@/hooks/use-toast";
 import { mediaFor } from "@/lib/media";
 import { useLanguage } from "@/context/LanguageContext";
+import { stripLocale } from "@/lib/locales";
 
 const HIDDEN_ROUTES = ["/admin"];
 
@@ -34,6 +35,7 @@ const WhatsAppGlyph = ({ className }: { className?: string }) => (
 export function SiteFooter() {
   const pathname = usePathname();
   const { t } = useLanguage();
+  const route = stripLocale(pathname || "/");
   const [email, setEmail] = useState("");
   const [subscribing, setSubscribing] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
@@ -41,7 +43,7 @@ export function SiteFooter() {
   const { toast } = useToast();
   const logoUrl = mediaFor("miale-logo-on-dark");
 
-  if (HIDDEN_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`))) return null;
+  if (HIDDEN_ROUTES.some((hidden) => route === hidden || route.startsWith(`${hidden}/`))) return null;
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -84,10 +86,10 @@ export function SiteFooter() {
               {t("footer.blurb")}
             </p>
             <div className="flex gap-3">
-              <a href="https://www.instagram.com/mialesafari" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/60 hover:text-white hover:border-secondary hover:bg-secondary/15 transition-all" aria-label="Miale on Instagram">
+              <a href="https://www.instagram.com/mialesafari" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/60 hover:text-white hover:border-secondary hover:bg-secondary/15 transition-all" aria-label={t("fl.aria.instagram")}>
                 <Instagram className="w-4 h-4" />
               </a>
-              <a href="https://wa.me/255769333331" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/60 hover:text-white hover:border-secondary hover:bg-secondary/15 transition-all" aria-label="Message Miale on WhatsApp">
+              <a href="https://wa.me/255769333331" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/60 hover:text-white hover:border-secondary hover:bg-secondary/15 transition-all" aria-label={t("fl.aria.whatsapp")}>
                 <WhatsAppGlyph className="w-4 h-4" />
               </a>
             </div>
@@ -138,7 +140,7 @@ export function SiteFooter() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={t("footer.emailPlaceholder")}
-                    aria-label="Email address for the Miale newsletter"
+                    aria-label={t("fl.aria.newsletter")}
                     className="h-11 w-full rounded-xl border border-white/15 bg-white/5 px-4 text-sm text-white placeholder:text-white/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/60"
                   />
                   <button
@@ -163,8 +165,8 @@ export function SiteFooter() {
               </div>
               <div>
                 <p className="text-[9px] md:text-[10px] text-white/40 uppercase tracking-widest font-bold font-space">{t("footer.directLine")}</p>
-                <a href="tel:+255769333331" className="block text-sm md:text-base font-serif font-bold text-white hover:text-secondary transition-colors">+255 769 333 331</a>
-                <a href="tel:+447769202031" className="text-[10px] md:text-[11px] font-bold text-secondary hover:text-white transition-colors">+44 7769 202031</a>
+                <a href="tel:+255769333331" className="block text-sm md:text-base font-serif font-bold text-white hover:text-secondary transition-colors"><bdi>+255 769 333 331</bdi></a>
+                <a href="tel:+447769202031" className="text-[10px] md:text-[11px] font-bold text-secondary hover:text-white transition-colors"><bdi>+44 7769 202031</bdi></a>
               </div>
             </div>
 
@@ -197,7 +199,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-5 md:pr-24">
+        <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-5 md:pe-24">
           <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4 text-center">
             <p className="text-white/25 text-[10px] font-space font-bold uppercase tracking-[0.25em]">
               {t("footer.rights")}
@@ -211,13 +213,12 @@ export function SiteFooter() {
           </div>
           <div className="flex gap-6 md:gap-8 text-white/25 text-[10px] font-space font-bold uppercase tracking-widest items-center">
             <Link href="/privacy" className="hover:text-secondary transition-colors">{t("footer.privacy")}</Link>
-            <Link href="/credits" className="hover:text-secondary transition-colors">{t("footer.credits")}</Link>
             <div className="flex items-center gap-2 group">
               <Link href="/terms" className="hover:text-secondary transition-colors">{t("footer.terms")}</Link>
               <Link
                 href="/admin"
                 className="opacity-20 group-hover:opacity-100 transition-opacity hover:text-secondary"
-                aria-label="Admin Console"
+                aria-label={t("fl.aria.admin")}
               >
                 <Settings className="w-3.5 h-3.5" />
               </Link>

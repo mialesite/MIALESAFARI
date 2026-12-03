@@ -12,13 +12,14 @@ import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { errorEmitter } from "@/firebase/error-emitter";
 import { FirestorePermissionError, type SecurityRuleContext } from "@/firebase/errors";
 import { useLanguage } from "@/context/LanguageContext";
+import { FORMAT_LOCALE } from "@/lib/locales";
 
 const WHATSAPP_HREF = "https://wa.me/255769333331";
 const MAPS_DIRECTIONS_HREF = "https://www.google.com/maps/search/?api=1&query=Miale%20Safari%20Sombetini%20Arusha";
 
 export const ContactSection = () => {
   const db = useFirestore();
-  const { lang, t } = useLanguage();
+  const { lang, t, dx } = useLanguage();
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -33,7 +34,7 @@ export const ContactSection = () => {
   useEffect(() => {
     const now = new Date();
     const valueFormatter = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" });
-    const labelFormatter = new Intl.DateTimeFormat(lang === "sw" ? "sw-KE" : "en-GB", { month: "long", year: "numeric" });
+    const labelFormatter = new Intl.DateTimeFormat(FORMAT_LOCALE[lang], { month: "long", year: "numeric" });
     const out: { value: string; label: string }[] = [];
     for (let i = 0; i < 18; i++) {
       const date = new Date(now.getFullYear(), now.getMonth() + i, 1);
@@ -138,7 +139,7 @@ export const ContactSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mb-12 md:mb-20">
 
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -30 * dx }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -159,10 +160,10 @@ export const ContactSection = () => {
                 </div>
                 <div className="min-w-0">
                   <h4 className="text-[9px] text-muted-foreground uppercase tracking-widest font-bold font-space mb-1">{t("ct.directLines")}</h4>
-                  <p className="text-base font-serif font-bold text-primary leading-snug">+255 769 333 331</p>
-                  <p className="text-xs font-serif font-bold text-secondary leading-snug">+44 7769 202031</p>
+                  <p className="text-base font-serif font-bold text-primary leading-snug"><bdi>{t("cs.line.tz")}</bdi></p>
+                  <p className="text-xs font-serif font-bold text-secondary leading-snug"><bdi>{t("cs.line.uk")}</bdi></p>
                 </div>
-                <ArrowUpRight className="ml-auto w-4 h-4 text-secondary opacity-0 -translate-x-1 translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-500" />
+                <ArrowUpRight className="ms-auto w-4 h-4 shrink-0 text-secondary opacity-0 -translate-x-1 translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-500" />
               </a>
 
               <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="group rounded-2xl bg-white border border-muted/70 p-5 flex items-start gap-4 hover:border-secondary/60 hover:shadow-lg hover:shadow-secondary/10 hover:-translate-y-0.5 transition-all duration-500">
@@ -171,9 +172,9 @@ export const ContactSection = () => {
                 </div>
                 <div className="min-w-0">
                   <h4 className="text-[9px] text-muted-foreground uppercase tracking-widest font-bold font-space mb-1">{t("ct.whatsapp")}</h4>
-                  <p className="text-base font-serif font-bold text-primary leading-snug">+255 769 333 331</p>
+                  <p className="text-base font-serif font-bold text-primary leading-snug"><bdi>{t("cs.line.tz")}</bdi></p>
                 </div>
-                <ArrowUpRight className="ml-auto w-4 h-4 text-secondary opacity-0 -translate-x-1 translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-500" />
+                <ArrowUpRight className="ms-auto w-4 h-4 shrink-0 text-secondary opacity-0 -translate-x-1 translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-500" />
               </a>
 
               <a href="mailto:info@mialesafari.com" className="group rounded-2xl bg-white border border-muted/70 p-5 flex items-start gap-4 hover:border-secondary/60 hover:shadow-lg hover:shadow-secondary/10 hover:-translate-y-0.5 transition-all duration-500">
@@ -182,9 +183,9 @@ export const ContactSection = () => {
                 </div>
                 <div className="min-w-0">
                   <h4 className="text-[9px] text-muted-foreground uppercase tracking-widest font-bold font-space mb-1">{t("ct.emailInquiries")}</h4>
-                  <p className="text-base font-serif font-bold text-primary group-hover:text-secondary transition-colors break-all leading-snug">info@mialesafari.com</p>
+                  <p className="text-base font-serif font-bold text-primary group-hover:text-secondary transition-colors break-all leading-snug"><bdi>info@mialesafari.com</bdi></p>
                 </div>
-                <ArrowUpRight className="ml-auto w-4 h-4 text-secondary opacity-0 -translate-x-1 translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-500 shrink-0" />
+                <ArrowUpRight className="ms-auto w-4 h-4 shrink-0 text-secondary opacity-0 -translate-x-1 translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-500" />
               </a>
 
               <a href={MAPS_DIRECTIONS_HREF} target="_blank" rel="noopener noreferrer" className="group rounded-2xl bg-white border border-muted/70 p-5 flex items-start gap-4 hover:border-secondary/60 hover:shadow-lg hover:shadow-secondary/10 hover:-translate-y-0.5 transition-all duration-500">
@@ -193,15 +194,15 @@ export const ContactSection = () => {
                 </div>
                 <div className="min-w-0">
                   <h4 className="text-[9px] text-muted-foreground uppercase tracking-widest font-bold font-space mb-1">{t("ct.arushaBase")}</h4>
-                  <p className="text-base font-serif font-bold text-primary leading-snug">Sombetini JR, Arusha</p>
+                  <p className="text-base font-serif font-bold text-primary leading-snug">{t("cs.address.city")}</p>
                 </div>
-                <ArrowUpRight className="ml-auto w-4 h-4 text-secondary opacity-0 -translate-x-1 translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-500" />
+                <ArrowUpRight className="ms-auto w-4 h-4 shrink-0 text-secondary opacity-0 -translate-x-1 translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-500" />
               </a>
             </div>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 30 * dx }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -210,7 +211,7 @@ export const ContactSection = () => {
               <div className="flex items-center gap-3 mb-6 md:mb-8">
                 <MessageSquare className="w-5 h-5 md:w-6 md:h-6 text-secondary shrink-0" />
                 <h3 className="text-xl md:text-2xl font-bold font-serif whitespace-nowrap">{t("ct.formTitle")}</h3>
-                <span className="flex-1 h-px bg-gradient-to-r from-secondary/40 to-transparent ml-1" aria-hidden="true" />
+                <span className="flex-1 h-px bg-gradient-to-r rtl:bg-gradient-to-l from-secondary/40 to-transparent ms-1" aria-hidden="true" />
               </div>
 
               {submitted ? (
@@ -226,14 +227,14 @@ export const ContactSection = () => {
                   <p className="text-sm md:text-base text-muted-foreground font-light mb-6">{t("ct.successBody")}</p>
 
                   {!emailSent && (
-                    <div className="mb-6 rounded-2xl border border-muted bg-muted/30 p-4 text-left">
+                    <div className="mb-6 rounded-2xl border border-muted bg-muted/30 p-4 text-start">
                       <p className="text-[9px] md:text-[10px] uppercase tracking-widest font-bold text-muted-foreground font-space mb-2">{t("ct.reachNow")}</p>
                       <div className="flex flex-wrap gap-2">
                         <a
                           href={directMailHref}
                           className="inline-flex items-center gap-2 rounded-full bg-primary text-white px-4 h-9 text-[9px] md:text-[10px] font-space font-bold uppercase tracking-widest hover:bg-primary/90 transition-colors"
                         >
-                          <Mail className="w-3.5 h-3.5" />
+                          <Mail className="w-3.5 h-3.5 shrink-0" />
                           {t("ct.emailDirectly")}
                         </a>
                         <a
@@ -242,7 +243,7 @@ export const ContactSection = () => {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 rounded-full border border-primary/20 px-4 h-9 text-[9px] md:text-[10px] font-space font-bold uppercase tracking-widest hover:bg-primary/5 transition-colors"
                         >
-                          <Phone className="w-3.5 h-3.5" />
+                          <Phone className="w-3.5 h-3.5 shrink-0" />
                           {t("ct.whatsappUs")}
                         </a>
                       </div>
@@ -270,7 +271,7 @@ export const ContactSection = () => {
                         {t("ct.failBannerPre")}{" "}
                         <a href={directMailHref} className="text-primary font-bold underline underline-offset-4">{t("ct.failBannerEmail")}</a>{" "}
                         {t("ct.failBannerOr")}{" "}
-                        <a href="https://wa.me/255769333331" target="_blank" rel="noopener noreferrer" className="text-primary font-bold underline underline-offset-4">WhatsApp</a>{t("ct.failBannerPost")}
+                        <a href="https://wa.me/255769333331" target="_blank" rel="noopener noreferrer" className="text-primary font-bold underline underline-offset-4">{t("ct.whatsapp")}</a>{t("ct.failBannerPost")}
                       </p>
                     </div>
                   )}
@@ -282,7 +283,7 @@ export const ContactSection = () => {
                     </div>
                     <div className="space-y-2">
                       <label className="text-[9px] md:text-[10px] uppercase tracking-widest font-bold text-muted-foreground px-1 font-space">{t("ct.emailAddress")}</label>
-                      <Input name="email" required placeholder="you@example.com" type="email" className="bg-muted/40 border-muted/80 hover:border-secondary/50 h-11 md:h-12 rounded-xl focus:ring-secondary focus:border-secondary transition-colors" />
+                      <Input name="email" required placeholder={t("ct.emailPlaceholder")} type="email" className="bg-muted/40 border-muted/80 hover:border-secondary/50 h-11 md:h-12 rounded-xl focus:ring-secondary focus:border-secondary transition-colors" />
                     </div>
                   </div>
 
@@ -292,14 +293,14 @@ export const ContactSection = () => {
                       <div className="relative">
                         <select
                           name="travelWindow"
-                          className="w-full h-11 md:h-12 rounded-xl border border-muted/80 bg-muted/40 hover:border-secondary/50 pl-3 pr-10 text-sm appearance-none focus:ring-secondary focus:border-secondary focus:outline-none transition-colors"
+                          className="w-full h-11 md:h-12 rounded-xl border border-muted/80 bg-muted/40 hover:border-secondary/50 ps-3 pe-10 text-sm appearance-none focus:ring-secondary focus:border-secondary focus:outline-none transition-colors"
                         >
                           <option value="">{t("ct.chooseMonth")}</option>
                           {monthOptions.map((m) => (
                             <option key={m.value} value={m.value}>{m.label}</option>
                           ))}
                         </select>
-                        <ChevronDown className="w-4 h-4 text-muted-foreground absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                        <ChevronDown className="w-4 h-4 text-muted-foreground absolute end-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
                       </div>
                     </div>
                     <div className="space-y-2">
@@ -307,7 +308,7 @@ export const ContactSection = () => {
                       <div className="relative">
                         <select
                           name="partySize"
-                          className="w-full h-11 md:h-12 rounded-xl border border-muted/80 bg-muted/40 hover:border-secondary/50 pl-3 pr-10 text-sm appearance-none focus:ring-secondary focus:border-secondary focus:outline-none transition-colors"
+                          className="w-full h-11 md:h-12 rounded-xl border border-muted/80 bg-muted/40 hover:border-secondary/50 ps-3 pe-10 text-sm appearance-none focus:ring-secondary focus:border-secondary focus:outline-none transition-colors"
                         >
                           <option value="">{t("ct.howMany")}</option>
                           <option value="1 traveller">{t("ct.party1")}</option>
@@ -316,14 +317,14 @@ export const ContactSection = () => {
                           <option value="5 to 6 travellers">{t("ct.party5to6")}</option>
                           <option value="7 or more travellers">{t("ct.party7plus")}</option>
                         </select>
-                        <ChevronDown className="w-4 h-4 text-muted-foreground absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                        <ChevronDown className="w-4 h-4 text-muted-foreground absolute end-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
                       </div>
                     </div>
                   </div>
 
                   <div className="space-y-2">
                     <label className="text-[9px] md:text-[10px] uppercase tracking-widest font-bold text-muted-foreground px-1 font-space">{t("ct.phone")}</label>
-                    <Input name="phone" placeholder="+255 7XX XXX XXX" className="bg-muted/40 border-muted/80 hover:border-secondary/50 h-11 md:h-12 rounded-xl focus:ring-secondary focus:border-secondary transition-colors" />
+                    <Input name="phone" placeholder={t("cs.field.phone.placeholder")} className="bg-muted/40 border-muted/80 hover:border-secondary/50 h-11 md:h-12 rounded-xl focus:ring-secondary focus:border-secondary transition-colors" />
                   </div>
 
                   <div className="space-y-2">
@@ -341,7 +342,7 @@ export const ContactSection = () => {
                     ) : (
                       <>
                         {t("ct.submit")}
-                        <Send className="ml-2 w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                        <Send className="ms-2 w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                       </>
                     )}
                   </Button>
@@ -368,12 +369,12 @@ export const ContactSection = () => {
           allowFullScreen={true}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          title="Miale Safari office, Sombetini JR, Arusha"
+          title={t("cs.map.iframeTitle")}
           className="grayscale-[40%] contrast-[1.02] group-hover:grayscale-0 transition-[filter] duration-700"
         ></iframe>
-        <div className="absolute bottom-4 left-4 md:bottom-8 md:left-10 bg-white/95 backdrop-blur rounded-2xl border border-muted shadow-xl p-4 md:p-5 max-w-[240px] md:max-w-[300px]">
+        <div className="absolute bottom-4 start-4 md:bottom-8 md:start-10 bg-white/95 backdrop-blur rounded-2xl border border-muted shadow-xl p-4 md:p-5 max-w-[240px] md:max-w-[300px]">
             <p className="text-[9px] md:text-[10px] text-muted-foreground uppercase tracking-widest font-bold font-space mb-1">{t("ct.arushaBase")}</p>
-            <p className="text-sm md:text-base font-serif font-bold text-primary mb-3">Sombetini JR, Arusha, Tanzania</p>
+            <p className="text-sm md:text-base font-serif font-bold text-primary mb-3">{t("cs.address.full")}</p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <a
                 href={MAPS_DIRECTIONS_HREF}
@@ -391,7 +392,7 @@ export const ContactSection = () => {
                 className="inline-flex items-center gap-1.5 text-[9px] md:text-[10px] font-space font-bold uppercase tracking-widest text-secondary hover:text-primary transition-colors"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
-                WhatsApp
+                {t("ct.whatsapp")}
               </a>
             </div>
           </div>

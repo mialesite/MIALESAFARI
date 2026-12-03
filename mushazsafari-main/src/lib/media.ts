@@ -69,9 +69,11 @@ const LEGACY: Record<string, string> = {
 };
 
 /**
- * Retired assets: they contain identifiable people, which the brand does not
- * publish. Checked before byId so a retired ref never resolves to its own
- * asset, even if the entry returns to media.json or a CMS row still holds it.
+ * Retired assets: identifiable people with no name or clearance attached. The
+ * no-people rule was lifted on 2026-12-02 for Mr Jamal alone, whose own selfie
+ * is published on /about; nothing else listed here may resolve to a live page.
+ * Checked before byId so a retired ref cannot reach its own asset, even if a
+ * Firestore row still holds it.
  */
 const RETIRED: Record<string, string> = {
   "birding-guide-fieldwork": "lilac-breasted-roller-branch",

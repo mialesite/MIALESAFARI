@@ -5,7 +5,7 @@ import { CircuitMap } from "@/components/CircuitMap";
 import { ParkCard, cardSizes } from "@/components/ParkCard";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/LocaleLink";
 import { useState } from "react";
 import { Compass, Loader2 } from "lucide-react";
 import { useCollection, useFirestore, useMemoFirebase, useUser } from "@/firebase";
@@ -50,6 +50,8 @@ const HERO_BY_CIRCUIT: Record<"All" | DestinationsCircuit, string> = {
   "The Peaks": "kilimanjaro-summit-clear",
 };
 
+// Alt text describes the frame itself, so it stays English like the media
+// catalogue: translating it would claim pixels the picture may not hold.
 const HERO_ALT: Record<"All" | DestinationsCircuit, string> = {
   All: "Balloons drifting over the Serengeti plains at sunrise",
   "Northern Circuit": "Balloons drifting over the Serengeti plains at sunrise",
@@ -179,7 +181,7 @@ export function DestinationsView({ circuit }: { circuit: "All" | DestinationsCir
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
-              className="lg:col-span-7 text-center lg:text-left"
+              className="lg:col-span-7 text-center lg:text-start"
             >
               <span className="text-secondary font-space font-bold uppercase tracking-[0.5em] text-xs mb-4 block">
                 {t("ds.eyebrow")}

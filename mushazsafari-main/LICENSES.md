@@ -1,6 +1,6 @@
 # Image licences
 
-Every photograph served by this site ships from `public/images`. 120 files, 17.4 MB total. `src/lib/media.json` is the machine-readable registry the site renders from, and `/credits` shows the same record.
+Every photograph served by this site ships from `public/images`. 127 files, 18.5 MB total. `src/lib/media.json` is the machine-readable registry the site renders from, and `/credits` shows the same record.
 
 Regenerate this file with `node tools/build-licenses.cjs`.
 
@@ -48,6 +48,7 @@ Nineteen frames handed over directly by the company, with the supply date record
 | Local file | Published | Dimensions | Weight |
 | --- | --- | --- | --- |
 | `/images/black-rhino-resting-with-zebra.webp` | yes | 1276x1600 | 312 KB |
+| `/images/cheetah-cub-face-portrait.webp` | yes | 1252x1600 | 268 KB |
 | `/images/cheetah-grooming-her-cub.webp` | yes | 1600x1068 | 231 KB |
 | `/images/cheetah-head-in-profile.webp` | yes | 1181x1600 | 176 KB |
 | `/images/chimpanzee-eye-through-leaves.webp` | yes | 1600x1067 | 78 KB |
@@ -56,14 +57,20 @@ Nineteen frames handed over directly by the company, with the supply date record
 | `/images/flower-mantis-on-a-bloom.webp` | yes | 1064x1600 | 63 KB |
 | `/images/green-chameleon-on-a-branch.webp` | yes | 1301x1600 | 95 KB |
 | `/images/hornbill-red-faced-portrait.webp` | yes | 1600x1067 | 55 KB |
+| `/images/leopard-turning-in-golden-grass.webp` | yes | 1600x1068 | 99 KB |
 | `/images/lioness-face-in-half-light.webp` | yes | 1213x1600 | 173 KB |
 | `/images/lioness-stretching-on-open-sand.webp` | yes | 1600x1067 | 119 KB |
 | `/images/male-lion-on-burned-ground.webp` | yes | 1600x1068 | 197 KB |
+| `/images/photographer-against-a-hedge.webp` | no, shows a person | 960x1280 | 117 KB |
+| `/images/photographer-aiming-at-sunset.webp` | no, shows a person | 1080x1080 | 146 KB |
 | `/images/photographer-aiming-his-lens.webp` | no, shows a person | 960x1280 | 158 KB |
 | `/images/photographer-at-the-miale-vehicle.webp` | no, shows a person | 1600x1200 | 117 KB |
 | `/images/photographer-behind-the-miale-landcruiser.webp` | no, shows a person | 720x1600 | 90 KB |
 | `/images/photographer-between-two-miale-vehicles.webp` | no, shows a person | 1600x1200 | 110 KB |
 | `/images/photographer-checking-his-lens.webp` | no, shows a person | 960x1280 | 147 KB |
+| `/images/photographer-with-mountains-behind.webp` | no, shows a person | 1254x1254 | 158 KB |
+| `/images/rhino-head-and-horns-portrait.webp` | yes | 1173x1600 | 118 KB |
+| `/images/selfie-in-the-safari-vehicle.webp` | no, shows a person | 808x1080 | 97 KB |
 | `/images/tree-frog-on-a-branch-at-night.webp` | yes | 1600x1068 | 48 KB |
 | `/images/wild-dog-stepping-forward.webp` | yes | 1600x1068 | 101 KB |
 
@@ -151,6 +158,22 @@ Supplied by the tour operator for use on this site, and served from `public/imag
 - `/images/brand/miale-wordmark.webp` (577x96, 13 KB) — Miale wordmark, client supplied.
 - `/images/brand/miale-wordmark-on-dark.webp` (577x96, 14 KB) — Miale wordmark, client supplied.
 - `/images/brand/miale-wordmark.webp` (577x96, 13 KB) — Miale wordmark, client supplied.
+
+## Typefaces
+
+Cormorant Garamond and Plus Jakarta Sans are handled by `next/font`, which bundles them from the Google Fonts
+registry and ships the licence inside the build. The two Arabic faces are self-hosted because they load only on
+`/ar` pages, and both are **modified versions**: subset locally to the ranges the Arabic dictionary actually uses
+(U+0600-06FF plus the punctuation the copy contains), keeping the `wght` 400-700 axis and all GSUB/GPOS/GDEF
+tables, then recompressed to woff2. The upstream is the Noto Project (copyright 2022 The Noto Project Authors,
+https://github.com/notofonts/arabic) and the licence is the SIL Open Font License 1.1, whose text is kept
+verbatim beside each face. Subsetting is a permitted use of the OFL; the family names are unchanged, which is how
+Google Fonts itself serves these files, but it is the one point a licensor might want confirmed.
+
+| File | Weight | Licence shipped |
+| --- | --- | --- |
+| `/fonts/noto-naskh-arabic.woff2` | 43 KB | OFL.txt beside it |
+| `/fonts/noto-sans-arabic.woff2` | 66 KB | OFL.txt beside it |
 
 ## Missing provenance
 

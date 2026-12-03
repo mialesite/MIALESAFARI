@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 import { buildParksProjection } from "@/lib/parks-projection";
 import { PARK_SHAPES, REF_POINTS } from "@/lib/parks-geo";
 import { REGION_SHAPES } from "@/lib/regions-geo";
@@ -26,6 +27,7 @@ export function CircuitMap({
    * fills, so the hero photograph reads through the map. */
   glass?: boolean;
 }) {
+  const { t } = useLanguage();
   const proj = useMemo(() => buildParksProjection(560, 16), []);
   const active = useMemo(() => new Set(activeNames || []), [activeNames]);
 
@@ -119,7 +121,7 @@ export function CircuitMap({
       }
       className="w-full h-auto"
       role="img"
-      aria-label="Tanzania parks drawn to scale"
+      aria-label={t("pm.a11y")}
     >
       <defs>
         <clipPath id="circuit-map-clip">

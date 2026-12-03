@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/LocaleLink";
 import { motion, AnimatePresence } from "framer-motion";
 import { Waves, ArrowRight, Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -11,23 +11,18 @@ import { cn } from "@/lib/utils";
 import {
   MIGRATION_MONTHS,
   PHASE_COLOUR,
-  PHASE_LABEL,
-  CROSSING_LABEL,
-  PHASE_LABEL_SW,
-  CROSSING_LABEL_SW,
-  MONTHS_SW,
   type MigrationPhase,
 } from "@/lib/migration";
 import { useLanguage } from "@/context/LanguageContext";
 
-const PHASES = Object.keys(PHASE_LABEL) as MigrationPhase[];
+const PHASES = Object.keys(PHASE_COLOUR) as MigrationPhase[];
 const TOUR_INTERVAL = 5000;
+
+/** The month names the dictionary keys are built from, in tracker order. */
+const MONTH_SHORTS = MIGRATION_MONTHS.map((m) => m.short.toLowerCase());
 
 export function MigrationTracker() {
   const { lang, t } = useLanguage();
-  const sw = lang === "sw";
-  const phaseLabels = sw ? PHASE_LABEL_SW : PHASE_LABEL;
-  const crossingLabels = sw ? CROSSING_LABEL_SW : CROSSING_LABEL;
   const sectionRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
   const [activeIndex, setActiveIndex] = useState(() => new Date().getMonth());
@@ -56,12 +51,7 @@ export function MigrationTracker() {
   }, [playing, inView]);
 
   const month = MIGRATION_MONTHS[activeIndex];
-  const swMonth = MONTHS_SW[activeIndex];
-  const monthName = sw ? swMonth.name : month.name;
-  const monthTitle = sw ? swMonth.title : month.title;
-  const monthLocation = sw ? swMonth.location : month.location;
-  const monthBlurb = sw ? swMonth.blurb : month.blurb;
-  const monthSignals = sw ? swMonth.signals : month.signals;
+  const monthShort = MONTH_SHORTS[activeIndex];
 
   const selectMonth = (index: number) => {
     setActiveIndex(index);
@@ -71,14 +61,14 @@ export function MigrationTracker() {
   return (
     <section ref={sectionRef} id="migration" className="py-16 md:py-24 lg:py-28 px-6 md:px-12 lg:px-24 bg-primary text-white overflow-hidden">
       <div className="max-w-[1500px] mx-auto">
-        <div className="text-right">
+        <div className="text-end">
           <span className="text-[10px] md:text-[11px] font-space font-bold text-secondary uppercase tracking-[0.45em] mb-4 block">
             {t("tr.eyebrow")}
           </span>
           <h2 className="text-4xl md:text-6xl font-serif leading-[0.98] tracking-tighter text-white mb-5">
             {t("tr.title")} <span className="italic font-light text-white/60">{t("tr.titleAccent")}</span>
           </h2>
-          <p className="text-[15px] md:text-base text-white/65 font-light leading-relaxed max-w-2xl ml-auto">
+          <p className="text-[15px] md:text-base text-white/65 font-light leading-relaxed max-w-2xl ms-auto">
             {t("tr.body")}
           </p>
         </div>
@@ -97,7 +87,7 @@ export function MigrationTracker() {
               {PHASES.map((phase) => (
                 <span key={phase} className="inline-flex items-center gap-1.5 text-[9px] font-space uppercase tracking-[0.16em] text-white/50">
                   <span className="h-2 w-2 rounded-full" style={{ backgroundColor: PHASE_COLOUR[phase] }} />
-                  {phaseLabels[phase]}
+                  {t(`mt.phase.${phase}`)}
                 </span>
               ))}
             </div>
@@ -105,7 +95,8 @@ export function MigrationTracker() {
 
           <div>
             <p className="text-[9px] font-space font-bold uppercase tracking-[0.35em] text-white/40 mb-2.5">{t("tr.choose")}</p>
-            <div className="grid grid-cols-4 sm:grid-cols-6 xl:grid-cols-12 gap-1.5 mb-3">
+            {/* The rail is a Jan-to-Dec timeline, so it keeps Gregorian order in Arabic too. */}
+            <div dir="ltr" className="grid grid-cols-4 sm:grid-cols-6 xl:grid-cols-12 gap-1.5 mb-3">
               {MIGRATION_MONTHS.map((entry) => {
                 const active = entry.index === activeIndex;
                 return (
@@ -121,7 +112,7 @@ export function MigrationTracker() {
                         : "text-white/55 border-white/15 hover:border-secondary hover:text-secondary"
                     )}
                   >
-                    {sw ? MONTHS_SW[entry.index].short : entry.short}
+                    {month.short}
                   </button>
                 );
               })}
@@ -147,19 +138,19 @@ export function MigrationTracker() {
                     <span className="relative inline-flex h-2.5 w-2.5 rounded-full" style={{ backgroundColor: PHASE_COLOUR[month.phase] }} />
                   </span>
                   <p className="text-[9px] font-space font-bold uppercase tracking-[0.3em] text-white/45">
-                    {monthName} &middot; {phaseLabels[month.phase]}
+                    {t("mt.month.line", { name: t(`mt.month.${monthShort}.name`), phase: t(`mt.phase.${month.phase}`) })}
                   </p>
                 </div>
 
-                <h3 className="text-2xl md:text-[2rem] font-serif leading-tight text-white">{monthTitle}</h3>
-                <p className="text-[10px] font-space uppercase tracking-[0.22em] text-secondary mt-2">{monthLocation}</p>
-                <p className="text-[15px] text-white/70 font-light leading-relaxed mt-3">{monthBlurb}</p>
+                <h3 className="text-2xl md:text-[2rem] font-serif leading-tight text-white">{t(`mt.month.${monthShort}.title`)}</h3>
+                <p className="text-[10px] font-space uppercase tracking-[0.22em] text-secondary mt-2">{t(`mt.month.${monthShort}.location`)}</p>
+                <p className="text-[15px] text-white/70 font-light leading-relaxed mt-3">{t(`mt.month.${monthShort}.blurb`)}</p>
 
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-4">
-                  {monthSignals.map((signal) => (
+                  {month.signals.map((signal, i) => (
                     <span key={signal} className="inline-flex items-center gap-2 text-[13px] text-white/80 font-light">
                       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-secondary" />
-                      {signal}
+                      {t(`mt.month.${monthShort}.signal${i + 1}`)}
                     </span>
                   ))}
                 </div>
@@ -172,7 +163,7 @@ export function MigrationTracker() {
                         className="inline-flex items-center gap-2 rounded-full border border-[#4E7C74] bg-[#4E7C74]/20 px-3.5 py-1 text-[9px] font-space font-bold uppercase tracking-[0.16em] text-white"
                       >
                         <Waves className="h-3 w-3" />
-                        {crossingLabels[key]}
+                        {t(`mt.crossing.${key}`)}
                       </span>
                     ))}
                   </div>
@@ -190,7 +181,7 @@ export function MigrationTracker() {
                 {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
                 {playing ? t("tr.pause") : t("tr.play")}
               </button>
-              <div className="ml-auto flex flex-wrap items-center gap-x-5 gap-y-3">
+              <div className="ms-auto flex flex-wrap items-center gap-x-5 gap-y-3">
                 <BookingDialog>
                   <Button className="h-10 rounded-full bg-secondary text-white text-[9px] md:text-[10px] font-space font-bold uppercase tracking-[0.2em] px-6 hover:bg-white hover:text-primary transition-all duration-500">
                     {t("tr.planCta")}

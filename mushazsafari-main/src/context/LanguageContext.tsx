@@ -1,46 +1,51 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useCallback, useContext, useMemo } from "react";
+import { useRouter } from "next/navigation";
 import { STRINGS } from "@/lib/i18n";
+import { isRtl, localeHref, stripLocale, type SiteLanguage } from "@/lib/locales";
 
-export type SiteLanguage = "en" | "sw";
+export type { SiteLanguage };
 
 type LanguageContextValue = {
   lang: SiteLanguage;
   setLang: (lang: SiteLanguage) => void;
   t: (key: string, vars?: Record<string, string | number>) => string;
+  /** An internal href rewritten for the locale this page is being read in. */
+  href: (href: string) => string;
+  rtl: boolean;
+  /**
+   * Scale factor for anything that moves along the reading axis. CSS and
+   * Tailwind flip their logical properties on `dir`, but a numeric `x` in a
+   * motion prop is a raw pixel offset, so it has to be multiplied here.
+   */
+  dx: 1 | -1;
 };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-const STORAGE_KEY = "miale-lang";
+export function SiteLanguageProvider({
+  children,
+  initialLang,
+}: {
+  children: React.ReactNode;
+  initialLang: SiteLanguage;
+}) {
+  const router = useRouter();
+  const lang = initialLang;
 
-export function SiteLanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<SiteLanguage>("en");
-
-  // The stored preference is applied after mount so the prerendered HTML
-  // (English) and the hydrated page always agree.
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === "sw" || saved === "en") setLangState(saved);
-    } catch {
-      // localStorage unavailable; English stays.
-    }
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
-
-  const setLang = useCallback((next: SiteLanguage) => {
-    setLangState(next);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // Preference cannot persist; the session keeps the chosen language.
-    }
-  }, []);
+  // The URL carries the language now, so switching is a navigation: that is what
+  // makes a French page indexable and a shared link reproduce the language it
+  // was copied in. The address is read off window instead of useSearchParams,
+  // because that hook opts every statically rendered page out of prerendering.
+  const setLang = useCallback(
+    (next: SiteLanguage) => {
+      if (next === lang) return;
+      const { pathname, search } = window.location;
+      router.push(localeHref(next, `${stripLocale(pathname)}${search}`));
+    },
+    [lang, router],
+  );
 
   const t = useCallback(
     (key: string, vars?: Record<string, string | number>) => {
@@ -52,10 +57,16 @@ export function SiteLanguageProvider({ children }: { children: React.ReactNode }
       }
       return value;
     },
-    [lang]
+    [lang],
   );
 
-  const value = useMemo(() => ({ lang, setLang, t }), [lang, setLang, t]);
+  const href = useCallback((value: string) => localeHref(lang, value), [lang]);
+
+  const rtl = isRtl(lang);
+  const value = useMemo(
+    () => ({ lang, setLang, t, href, rtl, dx: (rtl ? -1 : 1) as 1 | -1 }),
+    [lang, setLang, t, href, rtl],
+  );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }

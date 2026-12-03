@@ -38,7 +38,7 @@ const THEME_SLIDES: { tagKey: string; titleKey: string; accentKey: string; subKe
 ];
 
 export const Hero = () => {
-  const { t } = useLanguage();
+  const { t, rtl } = useLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [painted, setPainted] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -97,13 +97,14 @@ export const Hero = () => {
         </div>
         <div className="absolute inset-0 bg-black/25" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-safari-charcoal" />
-        {slide.scrim && <div className={cn("absolute inset-0", slide.scrim)} />}
+        {/* The scrim darkens whichever side the headline sits on, so it runs from the other edge in Arabic. */}
+        {slide.scrim && <div className={cn("absolute inset-0", slide.scrim, rtl && "bg-gradient-to-l")} />}
       </motion.div>
 
       <div className={cn(
         "relative z-10 h-full flex flex-col px-6 md:px-24",
         "items-center justify-center text-center",
-        "lg:grid lg:grid-cols-12 lg:gap-14 lg:items-center lg:text-left lg:max-w-[1600px] lg:mx-auto"
+        "lg:grid lg:grid-cols-12 lg:gap-14 lg:items-center lg:text-start lg:max-w-[1600px] lg:mx-auto"
       )}>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -155,15 +156,15 @@ export const Hero = () => {
           transition={{ duration: 0.7, delay: 0.45 }}
           className="hidden lg:block lg:col-span-4 xl:col-span-5"
         >
-          <div className="w-full ml-auto pt-2">
+          <div className="w-full ms-auto pt-2">
             <CircuitMap activeNames={ALL_PARK_NAMES} glass />
           </div>
         </motion.div>
       </div>
 
       {slides.length > 1 && (
-        <div className="absolute bottom-8 left-1/2 md:left-12 -translate-x-1/2 md:translate-x-0 flex items-center gap-4 z-20">
-          <button onClick={() => setCurrentSlide((p) => (p - 1 + slides.length) % slides.length)} className="text-white/50 hover:text-white transition-colors">
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-12 md:rtl:left-auto md:rtl:right-12 flex items-center gap-4 z-20">
+          <button onClick={() => setCurrentSlide((p) => (p - 1 + slides.length) % slides.length)} aria-label={t("he.aria.prev")} className="text-white/50 hover:text-white transition-colors">
             <ChevronLeft className="w-6 h-6" />
           </button>
           <div className="flex gap-2">
@@ -171,7 +172,7 @@ export const Hero = () => {
               <div key={s.tagKey} className={cn("h-1 rounded-full transition-all duration-700", i === index ? "w-8 bg-secondary" : "w-1.5 bg-white/20")} />
             ))}
           </div>
-          <button onClick={() => setCurrentSlide((p) => (p + 1) % slides.length)} className="text-white/50 hover:text-white transition-colors">
+          <button onClick={() => setCurrentSlide((p) => (p + 1) % slides.length)} aria-label={t("he.aria.next")} className="text-white/50 hover:text-white transition-colors">
             <ChevronRight className="w-6 h-6" />
           </button>
         </div>

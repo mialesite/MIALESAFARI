@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/LocaleLink";
 import Image from "next/image";
 import { MapPin } from "lucide-react";
 import { buildParksProjection } from "@/lib/parks-projection";
@@ -9,6 +9,7 @@ import { PARK_SHAPES, REF_POINTS } from "@/lib/parks-geo";
 import { REGION_SHAPES } from "@/lib/regions-geo";
 import { SHAPE_LABEL } from "@/lib/destination-shapes";
 import { mediaFor } from "@/lib/media";
+import { useLanguage } from "@/context/LanguageContext";
 
 /**
  * @fileOverview To-scale Tanzania parks map for the /parks page, drawn in the
@@ -32,6 +33,7 @@ const LINK_ORDER: { key: string; name: string }[] = [
 ];
 
 export function TanzaniaParksMap({ destinations }: { destinations: { id: string; name: string }[] }) {
+  const { t } = useLanguage();
   const proj = useMemo(() => buildParksProjection(760, 20), []);
   const [hovered, setHovered] = useState<string | null>(null);
 
@@ -60,7 +62,7 @@ export function TanzaniaParksMap({ destinations }: { destinations: { id: string;
             className="w-full h-auto"
             style={{ filter: "drop-shadow(0 1px 2px rgba(13, 26, 18, 0.55))" }}
             role="img"
-            aria-label="Tanzania parks drawn to scale"
+            aria-label={t("pm.a11y")}
           >
             <defs>
               <clipPath id="tz-clip">
@@ -148,24 +150,20 @@ export function TanzaniaParksMap({ destinations }: { destinations: { id: string;
               paintOrder="stroke"
               style={{ pointerEvents: "none" }}
             >
-              Arusha
+              {t("pm.city")}
             </text>
           </svg>
         </div>
 
         <div className="flex flex-col justify-center">
           <span className="text-accent font-space font-bold uppercase tracking-[0.4em] text-[10px] mb-4 block">
-            The Shape of the Route
+            {t("pm.eyebrow")}
           </span>
           <h2 className="text-4xl md:text-5xl font-serif text-white leading-[1.05] tracking-tight mb-6">
-            Ground, to scale
+            {t("pm.title")}
           </h2>
           <p className="text-base md:text-lg text-white/80 font-light leading-relaxed mb-8">
-            The gold outlines are the places the desk plans, traced from public boundary data and drawn at
-            their real size against the rest of the country. The pale outlines are parks left for another
-            trip, and they show how close everything really is. The gaps between the gold ones are the
-            transfer days, which is why a route is built around where the animals are standing rather than
-            around distance.
+            {t("pm.body")}
           </p>
 
           <div className="h-px bg-white/20 mb-8" />
@@ -197,7 +195,7 @@ export function TanzaniaParksMap({ destinations }: { destinations: { id: string;
           </ul>
 
           <p className="mt-10 text-[9px] font-space uppercase tracking-[0.2em] text-white/60">
-            Boundaries traced from OpenStreetMap and Natural Earth public data
+            {t("pm.source")}
           </p>
         </div>
       </div>

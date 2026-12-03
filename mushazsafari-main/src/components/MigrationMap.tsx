@@ -15,7 +15,7 @@ import {
   MONTH_ANCHORS,
   TZ_KE_BORDER,
 } from "@/lib/migration-geo";
-import { MIGRATION_MONTHS, MONTHS_SW, PHASE_COLOUR } from "@/lib/migration";
+import { MIGRATION_MONTHS, PHASE_COLOUR } from "@/lib/migration";
 import { useLanguage } from "@/context/LanguageContext";
 
 /**
@@ -27,31 +27,6 @@ import { useLanguage } from "@/context/LanguageContext";
 
 const VIEW_W = 900;
 const PAD = 16;
-
-const PLACE_NAMES: Record<"en" | "sw", Record<string, string>> = {
-  en: {
-    serengeti: "Serengeti",
-    ngorongoro: "Ngorongoro",
-    ndutu: "Ndutu plains",
-    maasaiMara: "Maasai Mara",
-    lakeVictoria: "Lake Victoria",
-    kenya: "KENYA",
-    tanzania: "TANZANIA",
-    maraRiver: "Mara River",
-    grumetiRiver: "Grumeti River",
-  },
-  sw: {
-    serengeti: "Serengeti",
-    ngorongoro: "Ngorongoro",
-    ndutu: "Nyika za Ndutu",
-    maasaiMara: "Maasai Mara",
-    lakeVictoria: "Maziwa Victoria",
-    kenya: "KENYA",
-    tanzania: "TANZANIA",
-    maraRiver: "Mto Mara",
-    grumetiRiver: "Mto Grumeti",
-  },
-};
 
 const LABEL_STYLE: Record<
   string,
@@ -104,9 +79,7 @@ export function MigrationMap({
   activeIndex: number;
   onSelect: (index: number) => void;
 }) {
-  const { lang } = useLanguage();
-  const sw = lang === "sw";
-  const names = sw ? PLACE_NAMES.sw : PLACE_NAMES.en;
+  const { t } = useLanguage();
 
   const geo = useMemo(() => {
     const proj = makeProjector(MIGRATION_EXTENT, VIEW_W, PAD);
@@ -144,11 +117,7 @@ export function MigrationMap({
     <svg
       viewBox={`0 0 ${geo.VW} ${geo.VH}`}
       role="img"
-      aria-label={
-        sw
-          ? "Ramani ya Serengeti na ikolojia ya Mara, iliyochorwa kwa kipimo kutoka mipaka halisi ya hifadhi, mito na mpaka wa Kenya na Tanzania. Bofya alama ya mwezi ili kuchagua mwezi."
-          : "Map of the Serengeti and Mara ecosystems, drawn to scale from real park boundaries, river courses and the Kenya border. Select a month marker to choose a month."
-      }
+      aria-label={t("mm.aria.map")}
       className="block h-auto w-full"
       style={{ fontFamily: "var(--font-sans)" }}
     >
@@ -218,7 +187,7 @@ export function MigrationMap({
               paintOrder="stroke"
               style={{ pointerEvents: "none" }}
             >
-              {names[key]}
+              {t(`mm.place.${key}`)}
             </text>
           );
         })}
@@ -268,7 +237,7 @@ export function MigrationMap({
                 strokeWidth="5"
                 paintOrder="stroke"
               >
-                {sw ? MONTHS_SW[month.index].short : month.short}
+                {month.short}
               </text>
             </g>
           );

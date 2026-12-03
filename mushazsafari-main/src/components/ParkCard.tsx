@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/LocaleLink";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { PawPrint, ArrowRight } from "lucide-react";
@@ -10,6 +10,7 @@ import { SHAPE_KEYS_BY_DEST } from "@/lib/destination-shapes";
 import { parkFacts } from "@/lib/park-facts";
 import { mediaFor } from "@/lib/media";
 import { MASTER_DESTINATIONS } from "@/lib/master-destinations";
+import { useLanguage } from "@/context/LanguageContext";
 
 /**
  * @fileOverview Full-bleed park card in the house listing style: the photo is
@@ -100,6 +101,7 @@ export const cardSizes = (clamp: number) => ({
 const DEFAULT_SIZES = cardSizes(1400).trio;
 
 export function ParkCard({ park, index, badge, sizes = DEFAULT_SIZES }: { park: any; index: number; badge?: string; sizes?: string }) {
+  const { t } = useLanguage();
   const facts = parkFacts(park.name);
   const shapeKeys = SHAPE_KEYS_BY_DEST[park.name] || [];
   const hasShape = shapeKeys.length > 0 && shapeKeys.some((k) => PARK_SHAPES.some((s) => s.key === k));
@@ -123,7 +125,7 @@ export function ParkCard({ park, index, badge, sizes = DEFAULT_SIZES }: { park: 
       <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-black/5 pointer-events-none" />
 
       {badge && (
-        <div className="absolute top-5 left-5 pointer-events-none">
+        <div className="absolute top-5 start-5 pointer-events-none">
           <span className="glass border border-white/20 px-4 py-2 rounded-full text-[10px] font-bold text-white uppercase tracking-widest">
             {badge}
           </span>
@@ -131,14 +133,14 @@ export function ParkCard({ park, index, badge, sizes = DEFAULT_SIZES }: { park: 
       )}
 
       {hasShape && (
-        <div className="absolute top-5 right-5 w-16 h-16 md:w-20 md:h-20 pointer-events-none">
+        <div className="absolute top-5 end-5 w-16 h-16 md:w-20 md:h-20 pointer-events-none">
           <ParkMiniMap shapeKeys={shapeKeys} />
         </div>
       )}
 
       <div className="absolute inset-x-0 bottom-0 p-6 md:p-7 text-white pointer-events-none">
         <p className="text-[9px] md:text-[10px] font-space font-bold uppercase tracking-[0.25em] text-[#E5C37D] mb-2">
-          {park.type || "Protected area"}
+          {park.type || t("pc.type.fallback")}
         </p>
         <h3 className="text-3xl md:text-4xl font-serif leading-tight text-white drop-shadow-sm">
           {park.name}
@@ -171,7 +173,7 @@ export function ParkCard({ park, index, badge, sizes = DEFAULT_SIZES }: { park: 
             )}
 
             <span className="inline-flex items-center gap-2 text-[10px] font-space font-bold uppercase tracking-[0.2em] text-white mt-4">
-              Open the guide
+              {t("pc.openGuide")}
               <ArrowRight className="w-3.5 h-3.5 text-[#E5C37D] transition-transform group-hover:translate-x-1" />
             </span>
           </div>

@@ -4,17 +4,22 @@
 import { useEffect } from 'react';
 import { errorEmitter } from '@/firebase/error-emitter';
 import { useToast } from '@/hooks/use-toast';
+import { useLanguage } from '@/context/LanguageContext';
 import { FirestorePermissionError } from '@/firebase/errors';
 
 export function FirebaseErrorListener() {
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   useEffect(() => {
     const handlePermissionError = (error: FirestorePermissionError) => {
       toast({
         variant: 'destructive',
-        title: 'Database Permission Denied',
-        description: `Operation: ${error.context.operation} on ${error.context.path}. Please check your security rules.`,
+        title: t('err.db.title'),
+        description: t('err.db.body', {
+          operation: error.context.operation,
+          path: error.context.path,
+        }),
       });
       
       // In development, throw the error so it shows in the Next.js overlay
@@ -27,7 +32,7 @@ export function FirebaseErrorListener() {
     return () => {
       errorEmitter.off('permission-error', handlePermissionError);
     };
-  }, [toast]);
+  }, [toast, t]);
 
   return null;
 }

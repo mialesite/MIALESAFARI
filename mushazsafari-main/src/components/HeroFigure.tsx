@@ -23,7 +23,7 @@ export function HeroFigure({
   return (
     <figure
       className={cn(
-        "absolute inset-0 overflow-hidden bg-muted rounded-b-[2.5rem] lg:rounded-b-none lg:rounded-l-[3.5rem]",
+        "absolute inset-0 overflow-hidden bg-muted rounded-b-[2.5rem] lg:rounded-b-none lg:rounded-ss-[3.5rem]",
         className
       )}
     >

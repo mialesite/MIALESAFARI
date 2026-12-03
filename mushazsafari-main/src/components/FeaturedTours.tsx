@@ -6,7 +6,7 @@ import Image from "next/image";
 import { mediaFor } from "@/lib/media";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Clock, Compass } from "lucide-react";
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/LocaleLink";
 import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
 import { collection, query, where, limit } from "firebase/firestore";
 import { SIGNATURE_SHOWCASE, TOUR_DATA } from "@/lib/tours";
@@ -45,7 +45,7 @@ export const FeaturedTours = () => {
               <span className="italic font-light">{t("ft.titleAccent")}</span>
             </h2>
           </div>
-          <p className="text-muted-foreground text-lg md:text-xl font-light max-w-sm border-l-2 border-muted pl-8 py-2">
+          <p className="text-muted-foreground text-lg md:text-xl font-light max-w-sm border-s-2 border-muted ps-8 py-2">
             {t("ft.side")}
           </p>
         </div>
@@ -81,17 +81,17 @@ export const FeaturedTours = () => {
                     />
                     <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(36,66,46,0.96),rgba(36,66,46,0.78)_30%,rgba(36,66,46,0.15)_62%,transparent_80%)]" />
 
-                    <div className="absolute top-6 left-6">
+                    <div className="absolute top-6 start-6">
                       <span className="px-4 py-1.5 rounded-full bg-safari-green/70 border border-white/15 backdrop-blur-md text-white text-[9px] font-space font-bold uppercase tracking-widest">
                         {labelFor(CATEGORY_LABEL, lang, tour.category)}
                       </span>
                     </div>
 
-                    <div className="absolute bottom-8 left-8 right-8 text-white">
+                    <div className="absolute bottom-8 start-8 end-8 text-white">
                       <div className="flex items-center gap-4 text-[10px] font-space font-bold uppercase tracking-widest mb-4">
                         <div className="flex items-center gap-1.5 shrink-0">
-                          <Clock className="w-3 h-3 text-secondary" />
-                          <span>{tour.duration}</span>
+                          <Clock className="w-3 h-3 shrink-0 text-secondary" />
+                          <bdi>{tour.duration}</bdi>
                         </div>
                         <div className="flex items-center gap-1.5 min-w-0">
                           <Compass className="w-3 h-3 text-secondary shrink-0" />
