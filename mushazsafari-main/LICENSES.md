@@ -162,18 +162,24 @@ Supplied by the tour operator for use on this site, and served from `public/imag
 ## Typefaces
 
 Cormorant Garamond and Plus Jakarta Sans are handled by `next/font`, which bundles them from the Google Fonts
-registry and ships the licence inside the build. The two Arabic faces are self-hosted because they load only on
-`/ar` pages, and both are **modified versions**: subset locally to the ranges the Arabic dictionary actually uses
-(U+0600-06FF plus the punctuation the copy contains), keeping the `wght` 400-700 axis and all GSUB/GPOS/GDEF
-tables, then recompressed to woff2. The upstream is the Noto Project (copyright 2022 The Noto Project Authors,
-https://github.com/notofonts/arabic) and the licence is the SIL Open Font License 1.1, whose text is kept
-verbatim beside each face. Subsetting is a permitted use of the OFL; the family names are unchanged, which is how
-Google Fonts itself serves these files, but it is the one point a licensor might want confirmed.
+registry and ships the licence inside the build. Cormorant is requested with its Cyrillic subset because it is the
+one brand face that has Russian outlines; Plus Jakarta Sans publishes only latin, latin-ext, cyrillic-ext and
+vietnamese, and cyrillic-ext begins at U+0460, so it contains no glyph in the range U+0400-045F that Russian is
+written in. The three self-hosted faces below exist because of those gaps: two Arabic faces load on `/ar` only, and
+Inter covers Cyrillic for `/ru` only.
+
+All three are **modified versions**, subset locally to the ranges the dictionaries actually use, keeping every
+GSUB/GPOS/GDEF table and the 400-700 weight axis, then recompressed to woff2. The Arabic upstream is the Noto
+Project (copyright 2022 The Noto Project Authors, https://github.com/notofonts/arabic); Inter is the rsms project
+(copyright 2020 The Inter Project Authors, https://github.com/rsms/inter). Both are SIL Open Font License 1.1, whose
+text is kept verbatim beside each file. Subsetting is a permitted use of the OFL; the family names are unchanged,
+which is how Google Fonts itself serves the same slices, but it is the one point a licensor might want confirmed.
 
 | File | Weight | Licence shipped |
 | --- | --- | --- |
 | `/fonts/noto-naskh-arabic.woff2` | 43 KB | OFL.txt beside it |
 | `/fonts/noto-sans-arabic.woff2` | 66 KB | OFL.txt beside it |
+| `/fonts/inter-cyrillic.woff2` | 13 KB | MISSING |
 
 ## Missing provenance
 

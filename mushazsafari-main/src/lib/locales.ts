@@ -7,7 +7,7 @@
  * possible at all. `localePath` is therefore the only correct way to build an
  * internal href: it is the function that knows en is the odd one out.
  */
-export const LOCALES = ["en", "sw", "fr", "zh", "ar"] as const;
+export const LOCALES = ["en", "sw", "fr", "zh", "ar", "ja", "ru"] as const;
 
 export type SiteLanguage = (typeof LOCALES)[number];
 
@@ -25,15 +25,20 @@ export const LOCALE_LABEL: Record<SiteLanguage, string> = {
   fr: "Français",
   zh: "中文",
   ar: "العربية",
+  ja: "日本語",
+  ru: "Русский",
 };
 
-/** The compact form for the navbar pill. */
+/** The compact form for the navbar pill. Han and Cyrillic cannot be abbreviated
+ *  to two Latin letters without the row becoming unreadable in that language. */
 export const LOCALE_SHORT: Record<SiteLanguage, string> = {
   en: "EN",
   sw: "SW",
   fr: "FR",
   zh: "中",
   ar: "ع",
+  ja: "日",
+  ru: "RU",
 };
 
 /** BCP 47 tags for hreflang, og:locale and <html lang>. */
@@ -43,6 +48,8 @@ export const HREFLANG: Record<SiteLanguage, string> = {
   fr: "fr",
   zh: "zh-Hans",
   ar: "ar",
+  ja: "ja",
+  ru: "ru",
 };
 
 export const OG_LOCALE: Record<SiteLanguage, string> = {
@@ -51,6 +58,8 @@ export const OG_LOCALE: Record<SiteLanguage, string> = {
   fr: "fr_FR",
   zh: "zh_CN",
   ar: "ar_SA",
+  ja: "ja_JP",
+  ru: "ru_RU",
 };
 
 /** Tags `Intl` formats dates in, so a French visitor reads "mars 2026". */
@@ -60,6 +69,8 @@ export const FORMAT_LOCALE: Record<SiteLanguage, string> = {
   fr: "fr-FR",
   zh: "zh-Hans-CN",
   ar: "ar",
+  ja: "ja-JP",
+  ru: "ru-RU",
 };
 
 export const isSiteLanguage = (value?: string | null): value is SiteLanguage =>

@@ -1,0 +1,13 @@
+/*
+ * Russian body and UI text. Plus Jakarta Sans ships no Cyrillic outlines at all,
+ * so Inter covers that script and the brand sans stays responsible for every
+ * Latin run, because a browser only reaches for this file inside the
+ * unicode-range below.
+ *
+ * Built from the upstream variable font, not hotlinked from a CDN:
+ *   subset to U+0400-045F U+0490-0491 U+04B0-04B1 U+2116 U+0301, keep all layout
+ *   features, then pin opsz at 14 and clamp wght to 400-700 before compressing
+ *   to woff2. That is 13.4 KB against 876 KB upstream. Licence text sits beside
+ *   the file; see LICENSES.md.
+ */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url('/fonts/inter-cyrillic.woff2') format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116,U+0301;}

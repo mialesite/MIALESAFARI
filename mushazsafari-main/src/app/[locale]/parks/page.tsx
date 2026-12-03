@@ -14,7 +14,7 @@ import { useToast } from "@/hooks/use-toast";
 import { MASTER_DESTINATIONS } from "@/lib/master-destinations";
 import { uniqueByName } from "@/lib/uniqueByName";
 import { mediaFor } from "@/lib/media";
-import { CIRCUIT_LABEL, labelFor } from "@/lib/i18n";
+import { CIRCUIT_LABEL, countedKey, labelFor } from "@/lib/i18n";
 import { useLanguage } from "@/context/LanguageContext";
 
 /**
@@ -95,7 +95,7 @@ export default function ParksPage() {
 
       if (count > 0) {
         await batch.commit();
-        toast({ title: t("ex.syncToast"), description: t("pk.toastSyncedDesc", { count }) });
+        toast({ title: t("ex.syncToast"), description: t(countedKey(lang, "pk.toastSyncedDesc", count), { count }) });
       } else {
         toast({ title: t("ds.upToDate"), description: t("pk.toastUpToDateDesc") });
       }
@@ -155,7 +155,7 @@ export default function ParksPage() {
                       {labelFor(CIRCUIT_LABEL, lang, group.circuit)}
                     </h2>
                     <span className="text-[9px] md:text-[10px] font-space uppercase tracking-[0.25em] text-muted-foreground">
-                      {group.items.length} {group.items.length === 1 ? t("pk.parkOne") : t("pk.parkMany")}
+                      {group.items.length} {t(countedKey(lang, "pk.park", group.items.length))}
                     </span>
                   </div>
 

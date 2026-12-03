@@ -17,7 +17,7 @@ import { useToast } from "@/hooks/use-toast";
 import { TOURS, priceLabel } from "@/lib/tours";
 import { restoreSignatures } from "@/lib/restore-signatures";
 import { useLanguage } from "@/context/LanguageContext";
-import { CATEGORY_LABEL, labelFor } from "@/lib/i18n";
+import { CATEGORY_LABEL, countedKey, labelFor } from "@/lib/i18n";
 
 const CATEGORIES = ["All", "Migration", "Luxury", "Classic", "Mountain", "Zanzibar", "Family", "Bespoke"];
 
@@ -189,7 +189,7 @@ function SafariCollection() {
           </div>
 
           <p className="mb-8 text-[10px] font-space font-bold uppercase tracking-[0.25em] text-muted-foreground">
-            {filtered.length === 1 ? t("it.showingOne") : t("it.showing", { n: filtered.length })}
+            {t(countedKey(lang, "it.showing", filtered.length), { n: filtered.length })}
           </p>
 
           {loading && !firestoreData ? (
@@ -243,7 +243,7 @@ function SafariCollection() {
                     <div className="absolute bottom-7 inset-x-7 text-white">
                       <div className="flex items-center gap-5 text-[9px] font-space font-bold uppercase tracking-widest text-secondary/90 mb-4">
                         <div className="flex items-center gap-2"><Clock className="w-3.5 h-3.5" /> {tour.duration}</div>
-                        <div className="flex items-center gap-2"><MapPin className="w-3.5 h-3.5" /> {tour.destinations?.length || 1} {(tour.destinations?.length || 1) === 1 ? t("it.stopOne") : t("it.stopMany")}</div>
+                        <div className="flex items-center gap-2"><MapPin className="w-3.5 h-3.5" /> {tour.destinations?.length || 1} {t(countedKey(lang, "it.stop", tour.destinations?.length || 1))}</div>
                       </div>
                       <h3 className="text-2xl md:text-3xl font-serif font-medium leading-[1.15] text-white group-hover:text-secondary transition-colors duration-500 mb-5">
                         {tour.title}

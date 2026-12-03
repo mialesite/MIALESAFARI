@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HREFLANG, LOCALES, OG_LOCALE, localePath, type SiteLanguage } from "./locales";
+import { HREFLANG, LOCALES, OG_LOCALE, DEFAULT_LOCALE, isSiteLanguage, localePath, type SiteLanguage } from "./locales";
 import { tr } from "./i18n";
 
 export const SITE_URL = "https://mialesafari.com";
@@ -79,5 +79,5 @@ export function untranslatedContentAlternates(path: string): Metadata["alternate
 /** Read the locale out of a route segment's params promise. */
 export async function localeFromParams(params: Promise<{ locale?: string }>): Promise<SiteLanguage> {
   const { locale } = await params;
-  return locale === "sw" || locale === "fr" || locale === "zh" || locale === "ar" ? locale : "en";
+  return isSiteLanguage(locale) ? locale : DEFAULT_LOCALE;
 }

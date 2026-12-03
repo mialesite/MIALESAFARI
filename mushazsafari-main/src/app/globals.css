@@ -120,27 +120,35 @@ html.lenis {
 }
 
 /*
- * Script coverage. Cormorant and Plus Jakarta carry Latin only, so a Chinese or
- * Arabic page has to be told which face to read in. That stack is composed in
- * [locale]/layout.tsx, on the same element next/font writes its families onto: a
- * rule here could not put the Latin faces at the tail of the stack it was
- * replacing, because a custom property cannot reference its own name and the
- * browser drops the entire declaration instead of applying half of it.
+ * Script coverage. Cormorant carries Latin and Cyrillic; Plus Jakarta Sans
+ * carries Latin only and has no glyph anywhere in U+0400-045F, so any page
+ * written outside those two ranges has to be told which face to read in. That
+ * stack is composed in [locale]/layout.tsx, on the same element next/font
+ * writes its families onto: a rule here could not put the Latin faces at the
+ * tail of the stack it was replacing, because a custom property cannot
+ * reference its own name and the browser drops the entire declaration instead
+ * of applying half of it.
  *
- * Han glyphs come from the operating system: Songti and PingFang on Apple,
- * Microsoft YaHei on Windows, Noto on Android. A self-hosted CJK serif would add
- * roughly a megabyte to pages that are already picture-heavy, and the system
- * faces are the ones a Chinese reader has chosen for themselves.
+ * Han and kana glyphs come from the operating system: Songti and PingFang for
+ * Chinese, Hiragino Mincho and Yu Gothic for Japanese, Noto on Android. A
+ * self-hosted CJK serif would add roughly a megabyte to pages that are already
+ * picture-heavy, and the system faces are the ones those readers have chosen
+ * for themselves.
  *
- * Arabic ships as two subset variable faces (public/fonts/arabic.css, linked only
- * by the Arabic layout): Naskh for display where the brand's serif voice matters,
- * Sans for UI copy at 10-14px where naskh turns to mush. Each is trimmed to the
- * Arabic block, so Latin runs inside Arabic sentences still read in the brand
- * faces rather than whatever the operating system reaches for.
+ * Cyrillic is the opposite case: the range is 66 codepoints, so one 13.4 KB
+ * slice of Inter covers all of Russian. It is declared with a unicode-range,
+ * which means Latin runs inside a Russian sentence still read in Plus Jakarta
+ * and no other locale downloads the file at all.
+ *
+ * Arabic ships as two subset variable faces (public/fonts/arabic.css, linked
+ * only by the Arabic layout): Naskh for display where the brand's serif voice
+ * matters, Sans for UI copy at 10-14px where naskh turns to mush. Each is
+ * trimmed to the Arabic block, so Latin runs inside Arabic sentences still read
+ * in the brand faces rather than whatever the operating system reaches for.
  */
 
 /*
- * Letter-spacing is the one Latin habit that breaks the other two scripts: it
+ * Letter-spacing is the one Latin habit that breaks the non-Latin scripts: it
  * pulls Arabic cursive joins apart and turns Han characters into a picket fence.
  * Every tracked label in the design inherits from these classes, so the fix
  * belongs here rather than at each call site.
@@ -153,12 +161,43 @@ html[data-locale="zh"] [class*="tracking-"] {
   letter-spacing: 0.05em;
 }
 
+/* Japanese takes no tracking at all. Han and kana are already on a fixed em
+ * grid, so the extra air that makes a Latin label read as designed turns a
+ * Japanese one into a row of separate characters. */
+html[data-locale="ja"] [class*="tracking-"] {
+  letter-spacing: 0;
+}
+
+/*
+ * Japanese line breaking, tried and backed out. `word-break: keep-all` is the
+ * rule that stops the engine splitting a word between its characters, which it
+ * otherwise does between any two Han or kana glyphs: on `/ja` it broke 土地 as
+ * 土 / 地 at a line end. It is not applied because min-content of a kept-whole
+ * phrase is the phrase, and the layout has columns narrower than that. Measured
+ * at 390: `/ja/about` overflowed the viewport by 214px where a values grid had
+ * sized a track to 579.8px instead of its 342px, and `/ja` by 15px where a
+ * 155px cell held a 234px unbreakable caption. Both went to 0 with the rule
+ * switched off in place. Chinese, shipped the same way, reads with the same
+ * freedom to break. If this is revisited, the containers need `min-width: 0`
+ * and a width cap before the rule does.
+ */
+
 /* Italic is the other Latin habit that does not travel: Arabic has no slanted
  * form, and the browser manufactures one by shearing the word, which snaps the
  * cursive joins the script depends on. Switching synthesis off also stops a
  * `font-light` label from faking a weight below the 400 the face starts at. */
 html[data-locale="ar"] {
   font-synthesis: none;
+}
+
+/* Han and kana have no slanted form either, and the hero accents are set in
+ * italic, so `/ja` and `/zh` were showing sheared Mincho. Only the style is
+ * turned off here, unlike Arabic: these pages do use `font-bold`, the system
+ * CJK faces resolve to a single weight, and taking weight synthesis away with
+ * the style would flatten that emphasis to nothing. */
+html[data-locale="ja"],
+html[data-locale="zh"] {
+  font-synthesis-style: none;
 }
 
 /* Naskh needs more leading than Latin to stay legible, and Arabic runs taller overall. */
@@ -168,7 +207,9 @@ html[data-locale="ar"] li {
 }
 
 html[data-locale="zh"] p,
-html[data-locale="zh"] li {
+html[data-locale="zh"] li,
+html[data-locale="ja"] p,
+html[data-locale="ja"] li {
   line-height: 1.9;
 }
 

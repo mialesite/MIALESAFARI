@@ -14,7 +14,10 @@ import { HREFLANG, LOCALES, isRtl, type SiteLanguage } from "@/lib/locales";
 import { localeFromParams, routeMetadata, SITE_URL } from "@/lib/seo";
 
 const display = Cormorant_Garamond({
-  subsets: ["latin"],
+  // Cyrillic is requested because the display serif is the one brand face that
+  // actually has Russian outlines. next/font ships each subset as its own
+  // unicode-range slice, so an English page never downloads the Cyrillic file.
+  subsets: ["latin", "cyrillic"],
   weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-display",
@@ -49,9 +52,23 @@ const SCRIPT_FONTS: Partial<Record<SiteLanguage, Record<string, string>>> = {
     "--font-display": `"Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "SimSun", ${latin.display}, serif`,
     "--font-sans": `"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", ${latin.sans}, sans-serif`,
   },
+  // Japanese reads in the system Mincho and Gothic faces for the same reason
+  // Chinese does: a self-hosted CJK serif is around a megabyte, and these are
+  // the faces the visitor already chose for their machine.
+  ja: {
+    "--font-display": `"Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Source Han Serif JP", ${latin.display}, serif`,
+    "--font-sans": `"Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans CJK JP", ${latin.sans}, sans-serif`,
+  },
   ar: {
     "--font-display": `"Noto Naskh Arabic", "Geeza Pro", ${latin.display}, serif`,
     "--font-sans": `"Noto Sans Arabic", "Geeza Pro", ${latin.sans}, sans-serif`,
+  },
+  // Only the sans needs a swap: Cormorant covers Russian, Plus Jakarta does not
+  // ship a single Cyrillic outline. Inter is loaded with a Cyrillic
+  // unicode-range, so Latin runs inside Russian sentences still read in the
+  // brand sans and the browser only pulls the file when a Cyrillic glyph asks.
+  ru: {
+    "--font-sans": `Inter, ${latin.sans}, sans-serif`,
   },
 };
 
@@ -123,9 +140,10 @@ export default async function LocaleLayout({
       className="scroll-smooth"
     >
       <head>
-        {/* Arabic needs two families the Latin stack has no glyphs for. Linked only
-            here so an English, French or Swahili page never references them. */}
+        {/* Faces the Latin stack has no glyphs for. Linked per locale so an
+            English, French or Swahili page never references them. */}
         {lang === "ar" ? <link rel="stylesheet" href="/fonts/arabic.css" /> : null}
+        {lang === "ru" ? <link rel="stylesheet" href="/fonts/cyrillic.css" /> : null}
       </head>
       <body
         className={`${display.variable} ${sans.variable} font-sans antialiased overflow-x-hidden`}

@@ -132,7 +132,14 @@ reviewed and dated.
 
 - [ ] Whether to build the travel-information hub, journal and migration-calendar pages that
       visittanzania.africa runs, in the same pass as the content rebuild
-- [ ] Whether to keep the 3-language plan, and if so which languages
+- [ ] Native review of the six non-English locales. The language plan grew to seven: English,
+      Swahili, French, Chinese, Arabic, Japanese and Russian, each on its own address
+      (`/fr`, `/zh`, `/ar`, `/ja`, `/ru`) with hreflang and a sitemap row. The five added on
+      2026-12-03 are machine drafts published as-is, and what they cover is the interface: navigation,
+      filters, section headings, forms, legal text and the `/about` desk story. Park and expedition
+      titles still render from Firestore in English, because those rows are the operator's content and
+      no translated record exists to read. A native reader of each language should sign the copy before
+      it counts as finished; until then `src/lib/i18n/<locale>.ts` is the only place it is written.
 - [ ] Newsletter capture: the live site footer is now `src/components/SiteFooter.tsx`, rendered from
       the root layout on every public page, and it has no email form. The old
       `src/components/Footer.tsx` still exists but nothing imports it; its handler works (writes the

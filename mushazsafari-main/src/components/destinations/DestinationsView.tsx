@@ -15,7 +15,7 @@ import { MASTER_DESTINATIONS } from "@/lib/master-destinations";
 import { uniqueByName } from "@/lib/uniqueByName";
 import { mediaFor } from "@/lib/media";
 import { useLanguage } from "@/context/LanguageContext";
-import { CIRCUIT_LABEL, labelFor } from "@/lib/i18n";
+import { CIRCUIT_LABEL, countedKey, labelFor } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -270,9 +270,7 @@ export function DestinationsView({ circuit }: { circuit: "All" | DestinationsCir
                     {labelFor(CIRCUIT_LABEL, lang, group.circuit)}
                   </h2>
                   <span className="text-[9px] md:text-[10px] font-space uppercase tracking-[0.25em] text-muted-foreground">
-                    {group.items.length === 1
-                      ? t("ds.countOne", { n: group.items.length })
-                      : t("ds.count", { n: group.items.length })}
+                    {t(countedKey(lang, "ds.count", group.items.length), { n: group.items.length })}
                   </span>
                 </div>
 
