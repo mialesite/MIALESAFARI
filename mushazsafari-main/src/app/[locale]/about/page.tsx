@@ -305,9 +305,10 @@ export default function AboutPage() {
         </Reveal>
       </section>
 
-      {/* People. Every face was held back until Miale named one, so this is a single
-          profile rather than a roster. Mr Lawis appears in Jamal's frame and is named there,
-          but no role has been given for him, so nothing beyond his name is claimed. */}
+      {/* People. Every face was held back until Miale named one, so this is two named
+          people rather than a roster. Jamal carries the detail the desk confirmed: the
+          fifteen years and the two roles. Mr Lawis has a name and a position in the frame,
+          and no role has been given for him, so the entry stops exactly there. */}
       <section id="people" className="py-20 md:py-28 px-6 md:px-12 lg:px-24 bg-white border-t border-muted scroll-mt-24">
         <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           <Reveal className="lg:col-span-5">
@@ -343,6 +344,17 @@ export default function AboutPage() {
             <div className="mt-8 space-y-6 text-base md:text-lg text-muted-foreground font-light leading-relaxed max-w-2xl">
               <p>{t("ab.people.p1")}</p>
               <p>{t("ab.people.p2")}</p>
+            </div>
+
+            <div className="mt-10 max-w-2xl border-s border-muted ps-6 md:ps-8">
+              <h3 className="text-2xl md:text-3xl font-serif font-bold leading-[1.05] tracking-tight text-primary">
+                {t("ab.people.lawis.title1")}
+                <br />
+                <span className="font-light italic text-muted-foreground/60">{t("ab.people.lawis.title2")}</span>
+              </h3>
+              <p className="mt-4 text-[15px] md:text-base text-muted-foreground font-light leading-relaxed">
+                {t("ab.people.lawis.body")}
+              </p>
             </div>
             <p className="mt-9 text-[13px] text-muted-foreground/70 font-light">
               {t("ab.people.note")}

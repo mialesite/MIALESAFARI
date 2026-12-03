@@ -65,10 +65,13 @@ removed, and what replaced it:
       second face, in the doorway behind him, is Mr Lawis. Nothing yet states which frames
       either of them shot.
 - [x] Published on 2026-12-03: `/about` now carries a people block giving Jamal his name, his
-      frame, the fifteen years and the two roles ("Guide · Wildlife photographer"). The caption
-      names Mr Lawis as the second face and stops there, because no role was given for him. The
-      other eight team frames remain off every page.
-- [ ] Whether Mr Lawis gets a role, a line, and a frame of his own.
+      frame, the fifteen years and the two roles ("Guide · Wildlife photographer"). The other eight
+      team frames remain off every page.
+- [ ] Mr Lawis joined that block on 2026-12-03 as a second entry: his name, and the fact that he is
+      the face in the doorway behind Jamal. No role, tenure or job was given for him, so the entry
+      states none, and the photograph caption now credits only the photographer. Supply his role (and
+      whether "Mr" is right) and the line becomes a real profile; a frame of his own would let it carry
+      an image.
 - [ ] The other eight team frames show two further men, still unnamed: one in a grey hoodie
       with the cam-wrapped telephoto, one in a purple t-shirt against the MIALE wheel covers.
 - [ ] Founder / lead guide names and the credentials that may be published
