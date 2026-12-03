@@ -140,6 +140,13 @@ reviewed and dated.
       titles still render from Firestore in English, because those rows are the operator's content and
       no translated record exists to read. A native reader of each language should sign the copy before
       it counts as finished; until then `src/lib/i18n/<locale>.ts` is the only place it is written.
+      Two Japanese line-break calls are waiting on that reader rather than on code, and both are left
+      alone: at 390 the 18px contact lines break アルーシャ as アルー / シャ and タンザニア as
+      タンザニ / ア, which Japanese permits but a reader may prefer to avoid, and the fix that would
+      prevent it (`word-break: keep-all`) is the one already backed out of `src/app/globals.css`
+      because it overflowed the layout. Headlines are handled: `text-wrap: pretty` and
+      `line-break: strict` are set for `/ja` and `/zh` there, which removed the single-mora orphan
+      line on the hero and every line that opened on ー, っ or 、.
 - [ ] Newsletter capture: the live site footer is now `src/components/SiteFooter.tsx`, rendered from
       the root layout on every public page, and it has no email form. The old
       `src/components/Footer.tsx` still exists but nothing imports it; its handler works (writes the

@@ -200,6 +200,48 @@ html[data-locale="zh"] {
   font-synthesis-style: none;
 }
 
+/*
+ * Display headings in Han and kana break on any character boundary, so a
+ * headline can end on a line holding one mora: `/ja` put 別の光のなか then a
+ * lone で on its own line at 1280, and `/zh` left two such tails at 1024.
+ * `text-wrap: pretty` closes a short last line without redistributing the rest,
+ * which is the measured result: at 1280 `/ja` goes to で alone → かで, at 1024
+ * `/ja` loses its one single-character tail and `/zh` loses two, and every
+ * width that already fit is untouched.
+ *
+ * `text-wrap: balance` was tried first and rejected: it splits the whole block
+ * evenly, and on 山でのチンパンジー・トラッキング at 1280 that moved the break
+ * to 山でのチンパンジ / ー・トラッキング. A line may not open with ー, so balance
+ * traded an ugly tail for an illegal one. It also reflowed Arabic headings at
+ * 1024 (shortest tail 6 characters to 9) for no defect, so ar stays out.
+ *
+ * The property is not inherited by every engine's shorthand, but Chromium does
+ * pass it down, so the hero's inner accent span needs no separate selector.
+ * Where `pretty` is unsupported the declaration is dropped and the line breaks
+ * as it does today.
+ */
+html[data-locale="ja"] :is(h1, h2, h3, h4),
+html[data-locale="zh"] :is(h1, h2, h3, h4) {
+  text-wrap: pretty;
+}
+
+/*
+ * Japanese and Chinese break between any two characters by default, which lets
+ * a line open with something that must not lead one: 山でのチンパンジ /
+ * ー・トラッキング at 820 put the long-vowel mark ー at the head of a line, and
+ * the same happened to ビーチ and to a っ-initial tail. `line-break: strict` is
+ * the writing system's own rulebook, and it removes every one of them: six
+ * violations across /ja, /ja/about and /ja/parks at 820 and 390, none added,
+ * and horizontal overflow stays at 0 because the phrases it protects still have
+ * legal break points elsewhere in the same line. Chinese measured clean either
+ * way and takes the rule for the same reason the copy is set: it is the
+ * standard for the script, not a fix for a defect seen in it.
+ */
+html[data-locale="ja"] :is(h1, h2, h3, h4, p, li, td, figcaption, span),
+html[data-locale="zh"] :is(h1, h2, h3, h4, p, li, td, figcaption, span) {
+  line-break: strict;
+}
+
 /* Naskh needs more leading than Latin to stay legible, and Arabic runs taller overall. */
 html[data-locale="ar"] p,
 html[data-locale="ar"] li {
