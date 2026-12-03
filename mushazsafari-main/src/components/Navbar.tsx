@@ -203,7 +203,7 @@ export const Navbar = () => {
       )}
     >
       <div className="max-w-[1800px] mx-auto flex items-center justify-between">
-        <div className="flex items-center gap-6 lg:gap-12">
+        <div className="flex min-w-0 items-center gap-6 min-[1440px]:gap-8 min-[1560px]:gap-10">
           <Link href="/" className="group flex items-center shrink-0">
             <div className="transition-transform duration-500 group-hover:scale-105">
               <Image
@@ -218,7 +218,14 @@ export const Navbar = () => {
             </div>
           </Link>
 
-          <div className="hidden lg:items-center xl:gap-10 gap-8 lg:flex">
+          {/*
+            The inline nav starts at 1440, not at lg. Logo plus five nav labels plus
+            the language trigger plus the plan button measures about 1,240px in
+            English and wider in Russian, and the row cannot shrink below that, so at
+            1,024 to 1,439 the two ends of it overlap: the labels were sitting on top
+            of the language control. Below 1440 the drawer carries the nav.
+          */}
+          <div className="hidden min-[1440px]:flex min-[1440px]:items-center min-[1440px]:gap-8 min-[1560px]:gap-10">
             {NAV_GROUPS.map((group) => {
               const open = openGroup === group.name;
               const isActive = activeGroup === group.name;
@@ -362,7 +369,7 @@ export const Navbar = () => {
           <button
             onClick={() => setMobileMenuOpen(true)}
             className={cn(
-              "p-2 rounded-full lg:hidden transition-colors",
+              "p-2 rounded-full min-[1440px]:hidden transition-colors",
               solid ? "text-primary hover:bg-muted" : "text-white hover:bg-white/10"
             )}
             aria-label={t("nav.aria.openMenu")}
