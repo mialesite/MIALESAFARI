@@ -9,8 +9,10 @@ import { useLanguage } from "@/context/LanguageContext";
 const commons = MEDIA.filter((a) => a.kind === "wikimedia-commons");
 const operator = MEDIA.filter((a) => a.kind === "operator-photography");
 const published = MEDIA.filter((a) => a.kind === "miale-original");
-// A crop of one of these frames is published on /about; the count is of archive frames, not cuts.
-const heldBack = MEDIA.filter((a) => a.kind === "miale-team" && !a.derivedFrom);
+/** The two people frames Miale has named are published on /about; the rest wait in the archive. */
+const NAMED = ["selfie-in-the-safari-vehicle", "mr-lawis-outdoors"];
+const team = MEDIA.filter((a) => a.kind === "miale-team");
+const heldBack = team.filter((a) => !NAMED.includes(a.id));
 
 function commonsUrl(file: string) {
   return `https://commons.wikimedia.org/wiki/${encodeURIComponent(file)}`;
@@ -75,7 +77,7 @@ export function CreditsView() {
           </div>
 
           <p className="text-sm text-white/50 font-light leading-relaxed mt-10 max-w-3xl border-t border-white/10 pt-6">
-            {t("cr.heldback.note", { count: heldBack.length, rest: heldBack.length - 1 })}
+            {t("cr.heldback.note", { count: team.length, published: NAMED.length, rest: heldBack.length })}
           </p>
         </div>
       </section>

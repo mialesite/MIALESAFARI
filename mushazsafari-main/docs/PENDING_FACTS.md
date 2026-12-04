@@ -68,20 +68,19 @@ removed, and what replaced it:
       frame, the fifteen years and the two roles ("Guide · Wildlife photographer"). The other eight
       team frames remain off every page.
 - [x] Mr Lawis joined that block on 2026-12-03 and the desk gave him his role on 2026-12-04: **the
-      director of Miale Safaris**. The entry now carries name, that role and his place in the frame, and
-      the photograph caption credits only the photographer.
-- [x] He got a displayed image on 2026-12-04, the same day. No solo frame of his exists, so it is a
-      detail: the 200×267 doorway window cut out of the top-left of `selfie-in-the-safari-vehicle`, where he
-      stands. It ships as its own file and registry row, marked `derivedFrom` the selfie so it inherits that
-      frame's provenance and the credits page still counts nine people frames, eight of them unused. The tile
-      is 176px wide because 200×267 is every pixel of him the archive holds, and his alt text and caption both
-      say the crop came from Jamal's frame.
+      director of Miale Safaris**. The entry carries his name and that title, and nothing else.
+- [x] He got a displayed image on 2026-12-04, first as a detail: the 200×267 doorway window cut out of the
+      top-left of `selfie-in-the-safari-vehicle`, where he stands. Superseded the same day by his own frame.
+- [x] Miale supplied a photograph of him on 2026-12-04, 1600×1067, registered as `mr-lawis-outdoors` and
+      published in his tile. The doorway crop is gone: file, registry row, and the `derivedFrom` field it
+      needed. The credits sentence now counts ten people frames, two of them published (Jamal's selfie and
+      Lawis's portrait) and eight unused, and says the two batches cover only those eight.
 - [ ] What the directorship covers at Miale is still unwritten, because it has not been said: whether he
       plans the routes, prices them, or answers the enquiries the site receives. `/about` currently tells a
       visitor "you get a name and a number before you fly" without saying whose number it is.
-- [ ] A frame of Mr Lawis on his own, or written confirmation that he is one of the two men in the eight
-      unused people frames (the grey hoodie with the cam-wrapped telephoto, or the purple t-shirt against
-      the MIALE wheel covers). Either would replace the detail crop with a portrait.
+- [ ] Who took Mr Lawis's frame, and where. The site says neither, and his caption says only that it is his own
+      frame. The background is evergreens and a mossy stone, which is not a landscape the site claims anywhere,
+      so no location is implied.
 - [ ] The other eight team frames show two further men, still unnamed: one in a grey hoodie
       with the cam-wrapped telephoto, one in a purple t-shirt against the MIALE wheel covers.
 - [ ] Founder / lead guide names and the credentials that may be published

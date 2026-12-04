@@ -61,6 +61,7 @@ Nineteen frames handed over directly by the company, with the supply date record
 | `/images/lioness-face-in-half-light.webp` | yes | 1213x1600 | 173 KB |
 | `/images/lioness-stretching-on-open-sand.webp` | yes | 1600x1067 | 119 KB |
 | `/images/male-lion-on-burned-ground.webp` | yes | 1600x1068 | 197 KB |
+| `/images/mr-lawis-outdoors.webp` | no, shows a person | 1600x1067 | 68 KB |
 | `/images/photographer-against-a-hedge.webp` | no, shows a person | 960x1280 | 117 KB |
 | `/images/photographer-aiming-at-sunset.webp` | no, shows a person | 1080x1080 | 146 KB |
 | `/images/photographer-aiming-his-lens.webp` | no, shows a person | 960x1280 | 158 KB |
@@ -71,7 +72,6 @@ Nineteen frames handed over directly by the company, with the supply date record
 | `/images/photographer-with-mountains-behind.webp` | no, shows a person | 1254x1254 | 158 KB |
 | `/images/rhino-head-and-horns-portrait.webp` | yes | 1173x1600 | 118 KB |
 | `/images/selfie-in-the-safari-vehicle.webp` | no, shows a person | 808x1080 | 97 KB |
-| `/images/selfie-in-the-safari-vehicle-lawis-detail.webp` | no, shows a person | 200x267 | 5 KB |
 | `/images/tree-frog-on-a-branch-at-night.webp` | yes | 1600x1068 | 48 KB |
 | `/images/wild-dog-stepping-forward.webp` | yes | 1600x1068 | 101 KB |
 

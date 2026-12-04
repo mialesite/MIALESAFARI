@@ -15,8 +15,6 @@ export type MediaAsset = {
   sourceUrl?: string;
   /** Where the file's right to be on this site came from, for supplied originals. */
   provenance?: string;
-  /** Set when an asset is a crop of another registered file, which carries the rights. */
-  derivedFrom?: string;
 };
 
 export const MEDIA = registry.images as MediaAsset[];

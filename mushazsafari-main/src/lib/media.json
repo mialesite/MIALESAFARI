@@ -802,6 +802,16 @@
       "kind": "brand-mark"
     },
     {
+      "id": "mr-lawis-outdoors",
+      "src": "/images/mr-lawis-outdoors.webp",
+      "alt": "Mr Lawis photographed outdoors in a dark green hooded jacket over a blue shirt, smiling towards the camera with evergreens and a mossy stone out of focus behind him",
+      "width": 1600,
+      "height": 1067,
+      "bytes": 69680,
+      "kind": "miale-team",
+      "provenance": "Supplied directly by Miale Safari on 2026-12-04"
+    },
+    {
       "id": "ngorongoro-crater-panorama",
       "src": "/images/ngorongoro-crater-panorama.webp",
       "alt": "Panorama across the floor and rim of the Ngorongoro Crater",
@@ -1011,17 +1021,6 @@
       "bytes": 99650,
       "kind": "miale-team",
       "provenance": "Supplied directly by Miale Safari on 2026-12-02"
-    },
-    {
-      "id": "selfie-in-the-safari-vehicle-lawis-detail",
-      "src": "/images/selfie-in-the-safari-vehicle-lawis-detail.webp",
-      "alt": "Detail from the selfie Mr Jamal took inside the safari vehicle: Mr Lawis stands smiling in the doorway behind him, in glasses and a green, orange and red scarf",
-      "width": 200,
-      "height": 267,
-      "bytes": 5054,
-      "kind": "miale-team",
-      "derivedFrom": "selfie-in-the-safari-vehicle",
-      "provenance": "Cut from selfie-in-the-safari-vehicle on 2026-12-04; the original was supplied directly by Miale Safari on 2026-12-02"
     },
     {
       "id": "serengeti-balloons-sunrise",
