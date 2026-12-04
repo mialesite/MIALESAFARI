@@ -307,82 +307,88 @@ export default function AboutPage() {
       </section>
 
       {/* People. Every face was held back until Miale named one, so this is two named
-          people rather than a roster. Jamal carries the fifteen years and the two roles.
-          Mr Lawis carries the directorship the desk gave him on 2026-12-04 and, from the same
-          day, a frame of his own; nothing beyond that is claimed for either of them. */}
+          people rather than a roster, and each gets a card the same size. Jamal carries the
+          fifteen years and the two roles. Mr Lawis carries the directorship the desk gave him
+          on 2026-12-04 and, from the same day, a frame of his own; nothing beyond that is
+          claimed for either of them. */}
       <section id="people" className="py-20 md:py-28 px-6 md:px-12 lg:px-24 bg-white border-t border-muted scroll-mt-24">
-        <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          <Reveal className="lg:col-span-5">
-            <figure>
-              <div className="relative aspect-[3/4] rounded-[2rem] overflow-hidden ring-1 ring-muted/70 shadow-xl shadow-primary/10">
-                <Image
-                  src={jamalImage.src}
-                  alt={jamalImage.alt}
-                  fill
-                  quality={70}
-                  sizes="(min-width: 1024px) min(41.667vw - 107px, 557px), (min-width: 768px) calc(100vw - 96px), min(calc(100vw - 48px), 340px)"
-                  className="object-cover object-top"
-                />
+        <div className="max-w-[1400px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            <Reveal className="lg:col-span-5">
+              <figure>
+                <div className="relative aspect-[3/4] rounded-[2rem] overflow-hidden ring-1 ring-muted/70 shadow-xl shadow-primary/10">
+                  <Image
+                    src={jamalImage.src}
+                    alt={jamalImage.alt}
+                    fill
+                    quality={70}
+                    sizes="(min-width: 1024px) min(41.667vw - 107px, 557px), (min-width: 768px) calc(100vw - 96px), min(calc(100vw - 48px), 340px)"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <figcaption className="mt-4 text-[11px] md:text-xs text-muted-foreground/70 font-light leading-relaxed">
+                  {t("ab.people.photoCaption")}
+                </figcaption>
+              </figure>
+            </Reveal>
+
+            <Reveal delay={0.12} className="lg:col-span-7">
+              <span className="text-[10px] md:text-[11px] font-space font-bold text-secondary uppercase tracking-[0.4em] md:tracking-[0.5em] block mb-5">
+                {t("ab.people.eyebrow")}
+              </span>
+              <h2 className="text-3xl md:text-5xl font-serif font-bold leading-[0.95] tracking-tighter text-primary">
+                {t("ab.people.title1")}
+                <br />
+                <span className="font-light italic text-muted-foreground/60">{t("ab.people.title2")}</span>
+              </h2>
+              <p className="mt-6 text-[11px] font-space font-bold uppercase tracking-[0.3em] text-secondary">
+                {t("ab.people.role")} <span className="text-muted-foreground/40">·</span> {t("ab.people.role2")}
+              </p>
+              <div className="mt-8 space-y-6 text-base md:text-lg text-muted-foreground font-light leading-relaxed max-w-2xl">
+                <p>{t("ab.people.p1")}</p>
+                <p>{t("ab.people.p2")}</p>
               </div>
-              <figcaption className="mt-4 text-[11px] md:text-xs text-muted-foreground/70 font-light leading-relaxed">
-                {t("ab.people.photoCaption")}
-              </figcaption>
-            </figure>
-          </Reveal>
+            </Reveal>
+          </div>
 
-          <Reveal delay={0.12} className="lg:col-span-7">
-            <span className="text-[10px] md:text-[11px] font-space font-bold text-secondary uppercase tracking-[0.4em] md:tracking-[0.5em] block mb-5">
-              {t("ab.people.eyebrow")}
-            </span>
-            <h2 className="text-3xl md:text-5xl font-serif font-bold leading-[0.95] tracking-tighter text-primary">
-              {t("ab.people.title1")}
-              <br />
-              <span className="font-light italic text-muted-foreground/60">{t("ab.people.title2")}</span>
-            </h2>
-            <p className="mt-6 text-[11px] font-space font-bold uppercase tracking-[0.3em] text-secondary">
-              {t("ab.people.role")} <span className="text-muted-foreground/40">·</span> {t("ab.people.role2")}
-            </p>
-            <div className="mt-8 space-y-6 text-base md:text-lg text-muted-foreground font-light leading-relaxed max-w-2xl">
-              <p>{t("ab.people.p1")}</p>
-              <p>{t("ab.people.p2")}</p>
-            </div>
-
-            <div className="mt-10 flex flex-col sm:flex-row sm:items-start gap-5 md:gap-7 max-w-2xl border-s border-muted ps-6 md:ps-8">
-              {/* His own frame, 1600x1067, shown in the same 3:4 tile Jamal's portrait uses. The
-                  cover crop keeps the middle 3/4 of its width, and his face sits at 46% across, so
-                  the crop holds it whole. The tile is 176px because that is the column it lives in,
-                  not because the frame cannot carry more. */}
-              <figure className="shrink-0">
-                <div className="relative w-[11rem] aspect-[3/4] overflow-hidden rounded-xl ring-1 ring-muted/70">
+          {/* His frame is 1600x1067 and the tile is 3:4, so cover-cropping keeps the full height
+              and the middle half of the width. His face sits at 46% across, which is why the
+              position is biased off centre; the crop holds him whole. */}
+          <Reveal delay={0.06} className="mt-16 md:mt-24 pt-16 md:pt-20 border-t border-muted">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+              <figure className="lg:col-span-5">
+                <div className="relative aspect-[3/4] rounded-[2rem] overflow-hidden ring-1 ring-muted/70 shadow-xl shadow-primary/10">
                   <Image
                     src={lawisImage.src}
                     alt={t("ab.people.lawis.photoAlt")}
                     fill
-                    quality={80}
                     loading="lazy"
-                    sizes="176px"
-                    className="object-cover"
+                    quality={70}
+                    sizes="(min-width: 1024px) min(41.667vw - 107px, 557px), (min-width: 768px) calc(100vw - 96px), min(calc(100vw - 48px), 340px)"
+                    className="object-cover object-[45%_center]"
                   />
                 </div>
-                <figcaption className="mt-2 w-[11rem] text-[11px] text-muted-foreground/60 font-light leading-snug">
+                <figcaption className="mt-4 text-[11px] md:text-xs text-muted-foreground/70 font-light leading-relaxed">
                   {t("ab.people.lawis.caption")}
                 </figcaption>
               </figure>
-              <div>
-                <h3 className="text-2xl md:text-3xl font-serif font-bold leading-[1.05] tracking-tight text-primary">
+
+              <div className="lg:col-span-7">
+                <h2 className="text-3xl md:text-5xl font-serif font-bold leading-[0.95] tracking-tighter text-primary">
                   {t("ab.people.lawis.title1")}
                   <br />
                   <span className="font-light italic text-muted-foreground/60">{t("ab.people.lawis.title2")}</span>
-                </h3>
-                <p className="mt-4 text-[15px] md:text-base text-muted-foreground font-light leading-relaxed">
+                </h2>
+                <p className="mt-8 text-base md:text-lg text-muted-foreground font-light leading-relaxed max-w-2xl">
                   {t("ab.people.lawis.body")}
                 </p>
               </div>
             </div>
-            <p className="mt-9 text-[13px] text-muted-foreground/70 font-light">
-              {t("ab.people.note")}
-            </p>
           </Reveal>
+
+          <p className="mt-12 md:mt-16 text-[13px] text-muted-foreground/70 font-light">
+            {t("ab.people.note")}
+          </p>
         </div>
       </section>
 
