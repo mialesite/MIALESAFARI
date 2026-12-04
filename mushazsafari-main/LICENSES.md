@@ -1,6 +1,6 @@
 # Image licences
 
-Every photograph served by this site ships from `public/images`. 127 files, 18.5 MB total. `src/lib/media.json` is the machine-readable registry the site renders from, and `/credits` shows the same record.
+Every photograph served by this site ships from `public/images`. 128 files, 18.5 MB total. `src/lib/media.json` is the machine-readable registry the site renders from, and `/credits` shows the same record.
 
 Regenerate this file with `node tools/build-licenses.cjs`.
 
@@ -71,6 +71,7 @@ Nineteen frames handed over directly by the company, with the supply date record
 | `/images/photographer-with-mountains-behind.webp` | no, shows a person | 1254x1254 | 158 KB |
 | `/images/rhino-head-and-horns-portrait.webp` | yes | 1173x1600 | 118 KB |
 | `/images/selfie-in-the-safari-vehicle.webp` | no, shows a person | 808x1080 | 97 KB |
+| `/images/selfie-in-the-safari-vehicle-lawis-detail.webp` | no, shows a person | 200x267 | 5 KB |
 | `/images/tree-frog-on-a-branch-at-night.webp` | yes | 1600x1068 | 48 KB |
 | `/images/wild-dog-stepping-forward.webp` | yes | 1600x1068 | 101 KB |
 

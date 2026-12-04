@@ -67,11 +67,21 @@ removed, and what replaced it:
 - [x] Published on 2026-12-03: `/about` now carries a people block giving Jamal his name, his
       frame, the fifteen years and the two roles ("Guide · Wildlife photographer"). The other eight
       team frames remain off every page.
-- [ ] Mr Lawis joined that block on 2026-12-03 as a second entry: his name, and the fact that he is
-      the face in the doorway behind Jamal. No role, tenure or job was given for him, so the entry
-      states none, and the photograph caption now credits only the photographer. Supply his role (and
-      whether "Mr" is right) and the line becomes a real profile; a frame of his own would let it carry
-      an image.
+- [x] Mr Lawis joined that block on 2026-12-03 and the desk gave him his role on 2026-12-04: **the
+      director of Miale Safaris**. The entry now carries name, that role and his place in the frame, and
+      the photograph caption credits only the photographer.
+- [x] He got a displayed image on 2026-12-04, the same day. No solo frame of his exists, so it is a
+      detail: the 200×267 doorway window cut out of the top-left of `selfie-in-the-safari-vehicle`, where he
+      stands. It ships as its own file and registry row, marked `derivedFrom` the selfie so it inherits that
+      frame's provenance and the credits page still counts nine people frames, eight of them unused. The tile
+      is 176px wide because 200×267 is every pixel of him the archive holds, and his alt text and caption both
+      say the crop came from Jamal's frame.
+- [ ] What the directorship covers at Miale is still unwritten, because it has not been said: whether he
+      plans the routes, prices them, or answers the enquiries the site receives. `/about` currently tells a
+      visitor "you get a name and a number before you fly" without saying whose number it is.
+- [ ] A frame of Mr Lawis on his own, or written confirmation that he is one of the two men in the eight
+      unused people frames (the grey hoodie with the cam-wrapped telephoto, or the purple t-shirt against
+      the MIALE wheel covers). Either would replace the detail crop with a portrait.
 - [ ] The other eight team frames show two further men, still unnamed: one in a grey hoodie
       with the cam-wrapped telephoto, one in a purple t-shirt against the MIALE wheel covers.
 - [ ] Founder / lead guide names and the credentials that may be published
@@ -143,10 +153,11 @@ reviewed and dated.
       titles still render from Firestore in English, because those rows are the operator's content and
       no translated record exists to read. A native reader of each language should sign the copy before
       it counts as finished; until then `src/lib/i18n/<locale>.ts` is the only place it is written.
-      Two Japanese line-break calls are waiting on that reader rather than on code, and both are left
+      Three Japanese line-break calls are waiting on that reader rather than on code, and all are left
       alone: at 390 the 18px contact lines break アルーシャ as アルー / シャ and タンザニア as
-      タンザニ / ア, which Japanese permits but a reader may prefer to avoid, and the fix that would
-      prevent it (`word-break: keep-all`) is the one already backed out of `src/app/globals.css`
+      タンザニ / ア, and since 2026-12-04 the new Mr Lawis line breaks のディレクターで / す。
+      mid-copula. Japanese permits all three but a reader may prefer to avoid them, and the fix that
+      would prevent it (`word-break: keep-all`) is the one already backed out of `src/app/globals.css`
       because it overflowed the layout. Headlines are handled: `text-wrap: pretty` and
       `line-break: strict` are set for `/ja` and `/zh` there, which removed the single-mora orphan
       line on the hero and every line that opened on ー, っ or 、.

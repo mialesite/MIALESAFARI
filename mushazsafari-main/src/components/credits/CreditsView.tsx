@@ -9,7 +9,8 @@ import { useLanguage } from "@/context/LanguageContext";
 const commons = MEDIA.filter((a) => a.kind === "wikimedia-commons");
 const operator = MEDIA.filter((a) => a.kind === "operator-photography");
 const published = MEDIA.filter((a) => a.kind === "miale-original");
-const heldBack = MEDIA.filter((a) => a.kind === "miale-team");
+// A crop of one of these frames is published on /about; the count is of archive frames, not cuts.
+const heldBack = MEDIA.filter((a) => a.kind === "miale-team" && !a.derivedFrom);
 
 function commonsUrl(file: string) {
   return `https://commons.wikimedia.org/wiki/${encodeURIComponent(file)}`;
