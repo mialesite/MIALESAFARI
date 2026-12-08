@@ -7,18 +7,19 @@ import {
   persistentLocalCache, 
   persistentMultipleTabManager 
 } from 'firebase/firestore';
-import { getAuth, Auth } from 'firebase/auth';
-import { getStorage, FirebaseStorage } from 'firebase/storage';
 import { firebaseConfig } from './config';
 
 /**
  * Singletons to prevent multiple initializations which cause 
  * "Internal Assertion Failed" errors in Next.js environments.
+ *
+ * Only app and firestore are created here. Auth is reached through `useUser`,
+ * which loads that SDK after first paint, and storage is not used at all since
+ * uploads moved to the blob store, so neither belongs in the bundle every public
+ * page has to download before it can paint.
  */
 let app: FirebaseApp;
 let firestore: Firestore;
-let auth: Auth;
-let storage: FirebaseStorage;
 
 export function initializeFirebase() {
   if (getApps().length === 0) {
@@ -40,11 +41,8 @@ export function initializeFirebase() {
       firestore = getFirestore(app);
     }
   }
-  
-  if (!auth) auth = getAuth(app);
-  if (!storage) storage = getStorage(app);
 
-  return { app, firestore, auth, storage };
+  return { app, firestore };
 }
 
 export * from './provider';

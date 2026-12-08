@@ -9,12 +9,10 @@ import { ArrowRight, ShieldCheck, Lock, Mail, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Link from "next/link";
-import { useAuth } from "@/firebase";
-import { signInWithEmailAndPassword } from "firebase/auth";
+import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
 
 export default function AdminLogin() {
   const router = useRouter();
-  const auth = useAuth();
   
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -27,7 +25,7 @@ export default function AdminLogin() {
     setLoading(true);
     
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      await signInWithEmailAndPassword(getAuth(), email, password);
       router.push("/admin");
     } catch (err: any) {
       console.error(err);

@@ -13,12 +13,7 @@ export function FirebaseClientProvider({ children }: { children: React.ReactNode
   const services = useMemo(() => initializeFirebase(), []);
 
   return (
-    <FirebaseProvider 
-      app={services.app} 
-      firestore={services.firestore} 
-      auth={services.auth} 
-      storage={services.storage}
-    >
+    <FirebaseProvider app={services.app} firestore={services.firestore}>
       {children}
     </FirebaseProvider>
   );
