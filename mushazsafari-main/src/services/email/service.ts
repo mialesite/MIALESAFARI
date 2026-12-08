@@ -21,6 +21,14 @@ export type SMTPDiagnosticResult = {
   suggestedFix?: string;
 };
 
+/**
+ * A subject line is a mail header, and it is built partly from what a stranger
+ * typed into a public form. Carriage returns are removed here rather than left
+ * for nodemailer to reject mid-send, and the length is capped.
+ */
+const headerText = (value: unknown, max = 120) =>
+  String(value ?? "").replace(/[\r\n]+/g, " ").slice(0, max);
+
 class EmailService {
   private static instance: EmailService;
   
@@ -100,7 +108,10 @@ class EmailService {
         pass: config.pass,
       },
       tls: {
-        rejectUnauthorized: false, // Essential for domain-specific private certificates
+        // smtp.hostinger.com presents a chain the system store accepts on both
+        // 465 and 587, so verifying it costs nothing and the mailbox password
+        // is never sent to an endpoint that was not proven.
+        rejectUnauthorized: true,
         minVersion: 'TLSv1.2'
       },
       ...this.DEFAULT_TIMEOUTS,
@@ -248,7 +259,7 @@ class EmailService {
         from: `"${config.fromName}" <${config.fromAddress}>`,
         to: config.adminEmail,
         replyTo: data.email,
-        subject: `Website Inquiry from ${data.fullName}`,
+        subject: `Website Inquiry from ${headerText(data.fullName)}`,
         html: templates.contactInquiry(data, signature || "MIALE • ARUSHA"),
       });
       return { sent: true };
@@ -258,25 +269,28 @@ class EmailService {
     }
   }
 
-  public async sendBookingRequest(data: any, signature?: string) {
-    const config = await this.getConfig();
-    return this.dispatch(config, {
-      from: `"${config.fromName}" <${config.fromAddress}>`,
-      to: config.adminEmail,
-      subject: `Expedition Inquiry: ${data.fullName}`,
-      html: templates.bookingRequest(data, signature || "MIALE • ARUSHA"),
-    });
-  }
-
-  public async sendContactInquiry(data: any, signature?: string) {
-    const config = await this.getConfig();
-    return this.dispatch(config, {
-      from: `"${config.fromName}" <${config.fromAddress}>`,
-      to: config.adminEmail,
-      replyTo: data.email,
-      subject: `Website Inquiry from ${data.fullName}`,
-      html: templates.contactInquiry(data, signature || "MIALE • ARUSHA"),
-    });
+  /**
+   * Same contract as the contact inquiry: the booking is already stored by the
+   * browser, so a transport fault is reported as "not emailed" instead of being
+   * thrown at a visitor who would then submit the request twice.
+   */
+  public async trySendBookingRequest(
+    data: any,
+    signature?: string,
+  ): Promise<{ sent: boolean; detail?: string }> {
+    try {
+      const config = await this.getConfig();
+      await this.dispatch(config, {
+        from: `"${config.fromName}" <${config.fromAddress}>`,
+        to: config.adminEmail,
+        subject: `Expedition Inquiry: ${headerText(data.fullName)}`,
+        html: templates.bookingRequest(data, signature || "MIALE • ARUSHA"),
+      });
+      return { sent: true };
+    } catch (error: any) {
+      console.error('[SMTP] Booking request not delivered:', error?.code || error?.message);
+      return { sent: false, detail: error?.message };
+    }
   }
 
   public async sendOrderNotification(order: any, signature?: string) {
@@ -285,7 +299,7 @@ class EmailService {
     await this.dispatch(config, {
       from: `"${config.fromName}" <${config.fromAddress}>`,
       to: config.adminEmail,
-      subject: `New Booking Ticket — ${order.customerName}`,
+      subject: `New Booking Ticket — ${headerText(order.customerName)}`,
       html: templates.orderTicket(order, signature || "MIALE • ARUSHA"),
     });
 

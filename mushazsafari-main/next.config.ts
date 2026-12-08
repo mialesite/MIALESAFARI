@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The default X-Powered-By header advertises the framework and its version
+  // surface to anyone probing the site, and nothing in the app depends on it.
+  poweredByHeader: false,
   images: {
     // AVIF was measured against WebP on this library and lost: at the same
     // quality number the AVIF derivatives came out 45-70% larger, and the

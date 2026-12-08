@@ -62,9 +62,13 @@ export default function AdminOrders() {
     setEmailLoading(true);
     setEmailError(null);
     try {
+      const token = await user?.getIdToken();
       const response = await fetch("/api/admin/send-order-email", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({ order: selectedOrder }),
       });
 
@@ -76,7 +80,7 @@ export default function AdminOrders() {
           description: "The order ticket has been sent to the admin email for testing.",
         });
       } else {
-        throw new Error(result.error || "Failed to send email");
+        throw new Error(response.status === 401 ? "Your session has ended. Sign in again to send the ticket." : (result.error || "Failed to send email"));
       }
     } catch (error: any) {
       setEmailError(error.message);

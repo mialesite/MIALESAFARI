@@ -142,6 +142,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                <p className="text-[10px] font-space font-bold uppercase tracking-[0.3em] text-muted-foreground">Operational Node: Arusha Central</p>
             </div>
           </header>
+          {user && user.emailVerified === false && (
+            <div className="mx-8 mt-6 md:mx-12 flex items-start gap-3 rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-3">
+              <ShieldAlert className="w-4 h-4 mt-0.5 shrink-0 text-destructive" />
+              <p className="text-[12px] font-space leading-relaxed text-foreground">
+                <span className="font-bold uppercase tracking-[0.12em]">Email not verified.</span>{" "}
+                Staff data access requires a verified Firebase sign-in. While this address is unverified, publishing the
+                updated security rules locks the console. Set Email verified for it in the Firebase console under
+                Authentication, then sign out and back in.
+              </p>
+            </div>
+          )}
           <main className="flex-1 p-8 md:p-12 overflow-auto">
             {children}
           </main>

@@ -1,70 +1,62 @@
 # NodeMailer SMTP Configuration Guide
 
-Use this documentation to set up or recreate the email notification engine used in the Alvena Bees Investment platform.
+How the Miale Safari notification mail is configured. Mail is sent from the
+Next.js API routes in `src/services/email/service.ts`.
 
-## 1. Required Environment Variables (.env)
-For local development or as fallbacks if Firestore config is missing:
+## 1. Required Environment Variables
+
+Credentials come from the environment only. Nothing in Firestore stores or
+supplies an SMTP password, so a compromise of the database cannot leak mail
+credentials, and rotating a password is a Vercel env change plus a redeploy.
 
 ```env
-EMAIL_HOST=mail.yourdomain.com
-EMAIL_PORT=465
-EMAIL_USER=info@yourdomain.com
-EMAIL_PASS=your-secure-password
+SMTP_HOST=smtp.hostinger.com
+SMTP_PORT=465
+SMTP_USER=info@mialesafari.com
+SMTP_PASS=your-mailbox-password
+EMAIL_FROM_NAME=Miale
+EMAIL_FROM_ADDRESS=info@mialesafari.com
+ADMIN_NOTIFY_EMAIL=info@mialesafari.com
 ```
 
+`SMTP_PASS` is the only one without a default: the service throws if it is
+missing, so a misconfigured deploy fails loudly instead of silently dropping
+enquiries. The rest fall back to the values above.
+
 ## 2. Firestore Dynamic Configuration
-The application primarily reads SMTP settings from a specific Firestore document to allow administrators to update credentials without redeploying code.
+
+The `system/config` document is limited to presentation settings.
 
 *   **Collection**: `system`
 *   **Document ID**: `config`
-*   **Fields**:
-    *   `emailHost` (string): The SMTP server address.
-    *   `emailPort` (string): Usually `465` for SSL or `587` for TLS.
-    *   `emailUser` (string): The SMTP username/email.
-    *   `emailPass` (string): The SMTP password or App Password.
-    *   `companySignature` (string): HTML-ready signature for automated footers.
+*   **Fields used by mail**:
+    *   `companySignature` (string): HTML signature appended to notification footers.
 
-## 3. Implementation Logic (Next.js API Route)
-Below is the standard implementation pattern used in `src/app/api/*/route.ts`:
+Staff writes to `system/config` (see `firestore.rules`); a visitor submitting a
+public form cannot read it, so the service falls back to `MIALE • ARUSHA`.
 
-```typescript
-import nodemailer from 'nodemailer';
-import { initializeFirebase } from '@/firebase';
-import { doc, getDoc } from 'firebase/firestore';
+## 3. Transport Behaviour
 
-// 1. Fetch Config
-const { firestore } = initializeFirebase();
-const configDoc = await getDoc(doc(firestore, 'system', 'config'));
-const config = configDoc.exists() ? configDoc.data() : null;
-
-// 2. Resolve Credentials
-const smtpHost = config?.emailHost || process.env.EMAIL_HOST;
-const smtpPort = parseInt(config?.emailPort || process.env.EMAIL_PORT || "465");
-const smtpUser = config?.emailUser || process.env.EMAIL_USER;
-const smtpPass = config?.emailPass || process.env.EMAIL_PASS;
-
-// 3. Create Transporter
-const transporter = nodemailer.createTransport({
-  host: smtpHost,
-  port: smtpPort,
-  secure: true, // Use true for 465, false for other ports
-  auth: {
-    user: smtpUser,
-    pass: smtpPass,
-  },
-});
-
-// 4. Send Mail
-await transporter.sendMail({
-  from: `"Alvena System" <${smtpUser}>`,
-  to: 'recipient@domain.com',
-  subject: 'Subject Line',
-  html: '<h1>Email Content</h1>',
-});
-```
+*   **Port 465** connects with `secure: true`; **587** uses STARTTLS with
+    `requireTLS`.
+*   TLS certificates are verified (`rejectUnauthorized: true`, minimum TLS 1.2).
+    A mail server presenting an untrusted chain fails the send rather than
+    receiving the password in transit.
+*   A send that fails on an unreachable socket is retried over 587 STARTTLS,
+    because cloud egress commonly blocks 465.
+*   Visitor-facing forms use the non-throwing `trySend*` methods: a transport
+    fault is logged and reported to the caller as "not emailed" so the visitor
+    is never told to resubmit a booking that was already stored.
 
 ## 4. Security Notes
-*   **Port 465**: Always use `secure: true`.
-*   **Port 587**: Use `secure: false` (it will use STARTTLS).
-*   **App Passwords**: If using Gmail or Outlook, ensure you generate an "App Password" rather than using your main account password.
-*   **Validation**: The Admin dashboard at `/admin/settings` provides a diagnostic tool to test these settings in real-time.
+
+*   **App Passwords**: If using Gmail or Outlook, generate an "App Password"
+    rather than using the account password.
+*   **Header injection**: Subject lines include text typed into public forms, so
+    they are stripped of CR/LF and length-capped before use.
+*   **HTML**: Every interpolated value is escaped in `src/services/email/templates.ts`.
+    Only `companySignature`, which staff author, is inserted as markup.
+*   **Validation**: The diagnostic at `/admin/settings` runs `verifyConnection()`.
+    It calls `/api/admin/test-email`, which requires a verified staff ID token,
+    so it cannot be used by a stranger as a mail relay or a probe of the
+    transport.

@@ -2,57 +2,195 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    
+
+    // ---------------------------------------------------------------------
+    // STAFF IDENTITY
+    //
+    // Three separate facts have to hold, because the previous version asked
+    // only one of them:
+    //
+    // 1. '.' inside a rules regex matches any character, so '.*@mialesafari.com'
+    //    accepted any host one character away from the real one. Measured against
+    //    the published file in scripts/security/rules/escalation.mjs:
+    //    'ops@mialesafariXcom' and 'ops@mialesafari-com' were both let through,
+    //    while 'ops@mialesafarisucks.com' and 'ops@mialesafari.com.attacker.net'
+    //    were not, because a rules regex is implicitly anchored at both ends and
+    //    those strings have trailing text. The patterns below are written with
+    //    explicit anchors and the dot as the character class [.], so the intent is
+    //    on the page rather than inferred from the engine.
+    // 2. Firebase Auth's public identity endpoint can create a password account
+    //    with ANY address, including @mialesafari.com, using only the apiKey
+    //    that is already in the page source. Domain alone therefore proves
+    //    nothing; email_verified is the claim that requires control of the
+    //    mailbox. This was the reachable one: 'whoever@mialesafari.com', never
+    //    verified, was accepted by the published rule without any regex trick.
+    //    An account created in the console must have that flag set.
+    // 3. Claims are read with .get(key, default): a dot-read of an absent claim
+    //    raises an evaluation error, and an errored expression denies.
+    // ---------------------------------------------------------------------
+    function isStaff() {
+      return request.auth != null
+        && request.auth.token.get('email', '') != ''
+        && request.auth.token.get('email_verified', false) == true
+        && (request.auth.token.email.lower().matches('^[^@]+@mialesafari[.]com$')
+            || request.auth.token.email.lower().matches('^[^@]+@mialesafaris[.]com$'));
+    }
+
+    // ---------------------------------------------------------------------
+    // PUBLIC SUBMISSIONS
+    //
+    // These three collections accept anonymous writes from the site's forms, so
+    // they are the one place where an unauthenticated stranger can store data.
+    // The shape is enumerated rather than trusted.
+    //
+    // Two rules-language limits shaped this, both found by running the emulator
+    // rather than by reading the docs: a List has no 'all'/'allMatch' predicate
+    // (the expression errors, and an errored expression DENIES, so the first
+    // draft of this file broke every form on the site), and a rules regex is
+    // anchored to the whole string, so a pattern must be written to reject
+    // trailing text explicitly rather than relying on a search. So the key set is
+    // pinned with hasOnly() and each value is bounded by name. The cost is
+    // coupling: renaming a form field means editing the list below, and until you
+    // do, that submission is refused.
+    //
+    //   bookings   fullName email startDate endDate adults children
+    //              nationality tier budget requests tripDays createdAt
+    //   messages   fullName email phone travelWindow partySize message createdAt
+    //   newsletter email createdAt
+    // ---------------------------------------------------------------------
+
+    // Absent, or a short string / plain number / null. Nothing nested, nothing
+    // oversized. (map.get() needs its second argument: the parser rejects the
+    // one-argument form, which errors, and an errored expression denies.)
+    function field(data, key, max) {
+      return !(key in data)
+        || (data.get(key, '') is string && data.get(key, '').size() <= max)
+        || (data.get(key, '') is number)
+        || data.get(key, '') == null;
+    }
+
+    // A submitted record cannot date itself: the write is stamped with the server
+    // clock or not stamped at all.
+    function stamped(data) {
+      return !('createdAt' in data) || data.createdAt == request.time;
+    }
+
+    function keysIn(data, allowed) {
+      return data.keys().size() >= 1 && data.keys().hasOnly(allowed);
+    }
+
+    // ---------------------------------------------------------------------
     // 1. PUBLIC CONTENT (READ ONLY)
-    // Authorization for visitors to explore the Safari Collection and Atlas.
+    //
+    // Two collections, and only the rows the site itself would show. Every public
+    // query in src/app filters on status == 'active', so the same condition is
+    // written into the rule and a draft or a retired trip cannot be read by asking
+    // for it by name.
+    //
+    // In production today the filter is not in the rules, so an anonymous list of
+    // /itineraries returns all 21 rows including the one marked draft and the seven
+    // marked published; docs/security/evidence/live-read-surface.txt is that probe.
+    // Because the rule reads resource.data, a list that does not filter on status
+    // is refused, which is what the browser already sends.
+    // ---------------------------------------------------------------------
     match /itineraries/{id} {
       allow get, list: if resource.data.status == 'active';
+      allow write: if isStaff();
     }
     match /destinations/{id} {
       allow get, list: if resource.data.status == 'active';
+      allow write: if isStaff();
     }
+    // hero_slides, media and categories are deliberately NOT public.
+    //
+    // The previous file opened all three to anyone with a browser. Nothing in this
+    // app reads them from a public page: every reference to media, hero_slides and
+    // categories lives under src/app/[locale]/admin or in the admin media dialog,
+    // and the pages visitors see render imagery bundled in public/images through
+    // next/image instead. A stranger enumerating the media table gets the CMS
+    // asset inventory, and the products table, which is open in production right
+    // now, gets the price list. Both are closed here, and they are written out
+    // rather than left to the catch-all so the file records that they were thought
+    // about.
     match /hero_slides/{id} {
-      allow get, list: if true;
+      allow read, write: if isStaff();
     }
     match /media/{id} {
-      allow get, list: if true;
+      allow read, write: if isStaff();
     }
     match /categories/{id} {
-      allow get, list: if true;
+      allow read, write: if isStaff();
     }
 
+    // ---------------------------------------------------------------------
     // 2. PUBLIC SUBMISSIONS
-    // Secure submission of booking requests.
+    // ---------------------------------------------------------------------
     match /bookings/{id} {
-      allow create: if true;
+      allow create: if id.size() <= 40
+        && keysIn(request.resource.data, [
+             'fullName', 'email', 'startDate', 'endDate', 'adults', 'children',
+             'nationality', 'tier', 'budget', 'requests', 'tripDays', 'createdAt'])
+        && field(request.resource.data, 'fullName', 120)
+        && field(request.resource.data, 'email', 254)
+        && field(request.resource.data, 'startDate', 40)
+        && field(request.resource.data, 'endDate', 40)
+        && field(request.resource.data, 'adults', 12)
+        && field(request.resource.data, 'children', 12)
+        && field(request.resource.data, 'nationality', 80)
+        && field(request.resource.data, 'tier', 40)
+        && field(request.resource.data, 'budget', 40)
+        && field(request.resource.data, 'requests', 2000)
+        && field(request.resource.data, 'tripDays', 12)
+        && stamped(request.resource.data);
+      allow read, update, delete: if isStaff();
     }
     match /messages/{id} {
-      allow create: if true;
+      allow create: if id.size() <= 40
+        && keysIn(request.resource.data, [
+             'fullName', 'email', 'phone', 'travelWindow', 'partySize', 'message', 'createdAt'])
+        && field(request.resource.data, 'fullName', 120)
+        && field(request.resource.data, 'email', 254)
+        && field(request.resource.data, 'phone', 32)
+        && field(request.resource.data, 'travelWindow', 80)
+        && field(request.resource.data, 'partySize', 32)
+        && field(request.resource.data, 'message', 4000)
+        && stamped(request.resource.data);
+      allow read, update, delete: if isStaff();
     }
     match /newsletter/{id} {
-      allow create: if true;
+      allow create: if id.size() <= 40
+        && keysIn(request.resource.data, ['email', 'createdAt'])
+        && field(request.resource.data, 'email', 254)
+        && stamped(request.resource.data);
+      allow read, update, delete: if isStaff();
     }
 
-    // 3. ADMINISTRATIVE IDENTITY
-    function isAdmin() {
-      return request.auth != null && 
-             request.auth.token.email != null &&
-             (request.auth.token.email.lower().matches('.*@mialesafari.com') || 
-              request.auth.token.email.lower().matches('.*@mialesafaris.com'));
+    // ---------------------------------------------------------------------
+    // 3. MANAGEMENT PRIVILEGES
+    // ---------------------------------------------------------------------
+    match /system/{id} {
+      allow read, write: if isStaff();
+    }
+    match /activity_logs/{id} {
+      allow read, write: if isStaff();
     }
 
-    // 4. MANAGEMENT PRIVILEGES
-    match /itineraries/{id} { allow write: if isAdmin(); allow read: if isAdmin(); }
-    match /destinations/{id} { allow write: if isAdmin(); allow read: if isAdmin(); }
-    match /bookings/{id} { allow read, write: if isAdmin(); }
-    match /hero_slides/{id} { allow write: if isAdmin(); }
-    match /media/{id} { allow write: if isAdmin(); }
-    match /system/{id} { allow read, write: if isAdmin(); }
-    match /activity_logs/{id} { allow read, write: if isAdmin(); }
-
-    // 5. GLOBAL FALLBACK
+    // ---------------------------------------------------------------------
+    // 4. GLOBAL FALLBACK
+    //
+    // Everything not named above (users, inventory_logs, coupons, flash_sales,
+    // products, ...) is staff-only for every verb, so a collection the admin UI
+    // creates later is closed by default rather than open by default.
+    //
+    // This block is carried over from the published file unchanged in shape, and
+    // that matters for how the finding reads: the fallback was never the mistake.
+    // The mistake was that it delegated to the old isAdmin(), which accepted a
+    // self-registered address, so the wildcard inherited the bypass and widened it
+    // from the handful of named collections to every document in the project. It
+    // now calls isStaff(), which is the only place the identity decision lives.
+    // ---------------------------------------------------------------------
     match /{document=**} {
-      allow read, write: if isAdmin();
+      allow read, write: if isStaff();
     }
   }
 }

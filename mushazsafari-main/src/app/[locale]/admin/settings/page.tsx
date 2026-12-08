@@ -81,9 +81,13 @@ export default function AdminSettings() {
     setDiagnostic(null);
     
     try {
+      const token = await user?.getIdToken();
       const response = await fetch("/api/admin/test-email", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({ email: testEmail }),
       });
       
@@ -93,7 +97,7 @@ export default function AdminSettings() {
       if (response.ok) {
         toast({ title: "Diagnostic Successful", description: "SMTP connection verified and email dispatched." });
       } else {
-        throw new Error(result.message || "Diagnostic failed");
+        throw new Error(response.status === 401 ? "Your session has ended. Sign in again to run the diagnostic." : (result.message || "Diagnostic failed"));
       }
     } catch (err: any) {
       toast({ 

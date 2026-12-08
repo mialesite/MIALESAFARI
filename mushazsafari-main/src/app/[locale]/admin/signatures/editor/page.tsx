@@ -141,13 +141,55 @@ function EditorContent() {
     }
   };
 
+  /**
+   * Every value below is interpolated into markup that an admin then copies into
+   * an email client, so each one is escaped or scheme-checked once, here, and the
+   * templates keep reading plain names. A logo may stay a data: URL because that
+   * is how uploads are stored, but only for raster types.
+   */
+  const esc = (value: unknown) =>
+    String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
+  const safeUrl = (value: unknown, allowImage = false) => {
+    const raw = String(value ?? "").trim();
+    if (/^(https?:|mailto:|tel:)/i.test(raw)) return esc(raw);
+    if (allowImage && /^data:image\/(png|jpe?g|gif|webp)[;,]/i.test(raw)) return raw;
+    return "";
+  };
+
+  const safeColor = (value: unknown) => {
+    const raw = String(value ?? "").trim();
+    return /^#[0-9a-fA-F]{6}$/.test(raw) ? raw : "#111111";
+  };
+
   const generateHTML = () => {
-    const { 
-      fullName, jobTitle, companyName, email, phone, websiteUrl, 
-      address, logoUrl, profileUrl, templateId, themeColor, 
-      socials, disclaimer, ctaText, ctaUrl, tagline, showTrustBadges 
-    } = formData;
-    
+    const { templateId, showTrustBadges } = formData;
+
+    const fullName = esc(formData.fullName);
+    const jobTitle = esc(formData.jobTitle);
+    const companyName = esc(formData.companyName);
+    const email = esc(formData.email);
+    const phone = esc(formData.phone);
+    const address = esc(formData.address);
+    const tagline = esc(formData.tagline);
+    const disclaimer = esc(formData.disclaimer);
+    const ctaText = esc(formData.ctaText);
+    const websiteUrl = safeUrl(formData.websiteUrl);
+    const profileUrl = safeUrl(formData.profileUrl);
+    const ctaUrl = safeUrl(formData.ctaUrl);
+    const logoUrl = safeUrl(formData.logoUrl, true);
+    const socials = {
+      facebook: safeUrl(formData.socials?.facebook),
+      instagram: safeUrl(formData.socials?.instagram),
+      youtube: safeUrl(formData.socials?.youtube),
+    };
+    const themeColor = safeColor(formData.themeColor);
+
     const fontStack = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
     const serifStack = "'Cormorant Garamond', 'Times New Roman', Times, serif";
     const hex = themeColor.replace('#', '');

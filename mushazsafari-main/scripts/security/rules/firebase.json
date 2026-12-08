@@ -1,0 +1,8 @@
+{
+  "projects": { "default": "demo-miale-rules" },
+  "firestore": { "rules": "firestore.rules" },
+  "emulators": {
+    "firestore": { "port": 8986 },
+    "ui": { "enabled": false }
+  }
+}
