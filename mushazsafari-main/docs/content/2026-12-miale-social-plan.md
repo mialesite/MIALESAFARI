@@ -72,7 +72,7 @@ season. The regional and local audience is the one who can still take a trip bet
 
 1. **The person frames: answered in part, and the part left is a pointing job.** On December 8 you gave the two
    names, Jamal Yahaya Mzava and Lewis O'Shea, which is how the site already carries them on `/about` as Mr Jamal
-   and Mr Lawis. What is still open is which frame is which man. Of the eight held frames, five are one bearded
+   and Mr Lewis. What is still open is which frame is which man. Of the eight held frames, five are one bearded
    man in a grey hoodie and a black cap behind a camouflage-wrapped lens, and three are the same lens held by a man
    in a grey t-shirt in front of the MIALE spare-wheel covers. The man in the selfie that is already published has a
    moustache and no beard, so I cannot read him into the bearded frames, and I will not put a name on a face from a
@@ -260,10 +260,10 @@ anything: "Plains or forest for your first Tanzania trip?" and "Have you ever se
   Console change to the hero collection, and it touches production Firestore, so it waits for your explicit go.
 - **Gallery.** The 17 frames are already ingested into `public/images` and registered in the media catalogue as
   `miale-original`. The person frames are registered as `miale-team`, ten entries: `selfie-in-the-safari-vehicle`
-  and `mr-lawis-outdoors`, which are the two published on `/about` as Mr Jamal and Mr Lawis, and the eight
+  and `mr-lawis-outdoors`, which are the two published on `/about` as Mr Jamal and Mr Lewis, and the eight
   `photographer-*` frames that came in these two batches, which are published nowhere. On December 8 you gave the
   full names, Jamal Yahaya Mzava and Lewis O'Shea, so the two cards on `/about` can carry them instead of "Mr
-  Jamal" and "Mr Lawis" whenever you want that changed. It is a copy change across five locale files and no
+  Jamal" and "Mr Lewis" whenever you want that changed. It is a copy change across five locale files and no
   production write, and I have not made it on my own.
 - **Email.** One December note to the customer list, on the same spine as Reel 1: the loop closes, calving
   starts, the Christmas and New Year weeks fill first. Drafted on request, staged, and sent only by you or on

@@ -308,7 +308,7 @@ export default function AboutPage() {
 
       {/* People. Every face was held back until Miale named one, so this is two named
           people rather than a roster, and each gets a card the same size. Jamal carries the
-          fifteen years and the two roles. Mr Lawis carries the directorship the desk gave him
+          fifteen years and the two roles. Mr Lewis carries the directorship the desk gave him
           on 2026-12-04 and, from the same day, a frame of his own; nothing beyond that is
           claimed for either of them. */}
       <section id="people" className="py-20 md:py-28 px-6 md:px-12 lg:px-24 bg-white border-t border-muted scroll-mt-24">
@@ -342,7 +342,7 @@ export default function AboutPage() {
                 <span className="font-light italic text-muted-foreground/60">{t("ab.people.title2")}</span>
               </h2>
               <p className="mt-6 text-[11px] font-space font-bold uppercase tracking-[0.3em] text-secondary">
-                {t("ab.people.role")} <span className="text-muted-foreground/40">·</span> {t("ab.people.role2")}
+                {t("ab.people.role")} <span className="text-muted-foreground/40">·</span> {t("ab.people.role3")} <span className="text-muted-foreground/40">·</span> {t("ab.people.role2")}
               </p>
               <div className="mt-8 space-y-6 text-base md:text-lg text-muted-foreground font-light leading-relaxed max-w-2xl">
                 <p>{t("ab.people.p1")}</p>

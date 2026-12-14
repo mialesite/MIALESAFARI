@@ -62,23 +62,35 @@ removed, and what replaced it:
 
 - [x] Mr Jamal, named on 2026-12-02: fifteen years of guiding experience, and a wildlife
       photographer. He is the face in the foreground of `selfie-in-the-safari-vehicle`; the
-      second face, in the doorway behind him, is Mr Lawis. Nothing yet states which frames
+      second face, in the doorway behind him, is Mr Lewis. Nothing yet states which frames
       either of them shot.
 - [x] Published on 2026-12-03: `/about` now carries a people block giving Jamal his name, his
       frame, the fifteen years and the two roles ("Guide · Wildlife photographer"). The other eight
       team frames remain off every page.
-- [x] Mr Lawis joined that block on 2026-12-03 and the desk gave him his role on 2026-12-04: **the
+- [x] Mr Lewis joined that block on 2026-12-03 and the desk gave him his role on 2026-12-04: **the
       director of Miale Safaris**. The entry carries his name and that title, and nothing else.
+- [x] **2026-12-14, the desk corrected three things at once.** His name is **Lewis with an E**, never
+      "Lawis"; **both** men are directors; and Jamal's title is **Guide · Director · Photographer**.
+      The site had spelled him Lawis in all seven locales since 3 December, so `en`, `sw`, `fr`, `zh`
+      and `ar` now read Lewis, `ru` reads Льюис, `ja` reads ルイス, and `media.json` plus the docs and
+      the campaign sheets follow. `/about` gained `ab.people.role3` so Jamal's three roles match his
+      email signature. The translation keys, the `lawisImage` variable and the asset id
+      `mr-lawis-outdoors` were left alone on purpose: renaming the file would break a live public URL
+      for no visible gain.
+- [ ] **Lewis's surname.** Nothing in the repo has ever carried it, so the email signature shows the
+      placeholder "Mr Lewis" and no vCard is generated for him. One line in `email-signature/build.mjs`.
+- [ ] Whether Льюис and ルイス are right. Both are the standard rendering of the English name Lewis,
+      which assumes how he pronounces his own. A native check, or his own spelling, settles it.
 - [x] He got a displayed image on 2026-12-04, first as a detail: the 200×267 doorway window cut out of the
       top-left of `selfie-in-the-safari-vehicle`, where he stands. Superseded the same day by his own frame.
 - [x] Miale supplied a photograph of him on 2026-12-04, 1600×1067, registered as `mr-lawis-outdoors` and
       published in his tile. The doorway crop is gone: file, registry row, and the `derivedFrom` field it
       needed. The credits sentence now counts ten people frames, two of them published (Jamal's selfie and
-      Lawis's portrait) and eight unused, and says the two batches cover only those eight.
+      Lewis's portrait) and eight unused, and says the two batches cover only those eight.
 - [ ] What the directorship covers at Miale is still unwritten, because it has not been said: whether he
       plans the routes, prices them, or answers the enquiries the site receives. `/about` currently tells a
       visitor "you get a name and a number before you fly" without saying whose number it is.
-- [ ] Who took Mr Lawis's frame, and where. The site says neither, and his caption says only that it is his own
+- [ ] Who took Mr Lewis's frame, and where. The site says neither, and his caption says only that it is his own
       frame. The background is evergreens and a mossy stone, which is not a landscape the site claims anywhere,
       so no location is implied.
 - [ ] The other eight team frames show two further men, still unnamed: one in a grey hoodie
@@ -154,7 +166,7 @@ reviewed and dated.
       it counts as finished; until then `src/lib/i18n/<locale>.ts` is the only place it is written.
       Three Japanese line-break calls are waiting on that reader rather than on code, and all are left
       alone: at 390 the 18px contact lines break アルーシャ as アルー / シャ and タンザニア as
-      タンザニ / ア, and since 2026-12-04 the new Mr Lawis line breaks のディレクターで / す。
+      タンザニ / ア, and since 2026-12-04 the new Mr Lewis line breaks のディレクターで / す。
       mid-copula. Japanese permits all three but a reader may prefer to avoid them, and the fix that
       would prevent it (`word-break: keep-all`) is the one already backed out of `src/app/globals.css`
       because it overflowed the layout. Headlines are handled: `text-wrap: pretty` and

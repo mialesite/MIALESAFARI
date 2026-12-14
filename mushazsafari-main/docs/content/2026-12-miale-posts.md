@@ -10,7 +10,7 @@ and marked for the surfaces it can go to. The
 two herd frames in post 2 and reel 1 are `operator-photography`, not your photographs, and are marked.
 
 **The names, supplied December 8.** Jamal Yahaya Mzava and Lewis O'Shea. They are the two men the site already
-carries on `/about` as "Mr Jamal" and "Mr Lawis", and the media catalogue entry `mr-lawis-outdoors` is his own
+carries on `/about` as "Mr Jamal" and "Mr Lewis", and the media catalogue entry `mr-lawis-outdoors` is his own
 frame. Neither name goes on any post below, and here is why: the eight held person frames are not obviously these
 two. Five of them are one bearded man in a grey hoodie and a black cap sighting a camouflage-wrapped lens
 (`photographer-against-a-hedge`, `photographer-aiming-at-sunset`, `photographer-aiming-his-lens`,
